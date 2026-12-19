@@ -1,0 +1,242 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Instrument-Sans";
+  src: url("./assets/fonts/instrument-sans/InstrumentSans-Regular.ttf")
+    format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument-Sans";
+  src: url("./assets/fonts/instrument-sans/InstrumentSans-Medium.ttf")
+    format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument-Sans";
+  src: url("./assets/fonts/instrument-sans/InstrumentSans-SemiBold.ttf")
+    format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument-Sans";
+  src: url("./assets/fonts/instrument-sans/InstrumentSans-Bold.ttf")
+    format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Plus Jakarta Sans */
+
+@font-face {
+  font-family: "Plus-Jakarta-Sans";
+  src: url("./assets/fonts/plus-jakarta-sans/PlusJakartaSans-Regular.ttf")
+    format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus-Jakarta-Sans";
+  src: url("./assets/fonts/plus-jakarta-sans/PlusJakartaSans-Medium.ttf")
+    format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus-Jakarta-Sans";
+  src: url("./assets/fonts/plus-jakarta-sans/PlusJakartaSans-SemiBold.ttf")
+    format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus-Jakarta-Sans";
+  src: url("./assets/fonts/plus-jakarta-sans/PlusJakartaSans-Bold.ttf")
+    format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus-Jakarta-Sans";
+  src: url("./assets/fonts/plus-jakarta-sans/PlusJakartaSans-ExtraBold.ttf")
+    format("truetype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Source Code Pro */
+
+@font-face {
+  font-family: "Source-Code-Pro";
+  src: url("./assets/fonts/source-code-pro/SourceCodePro-Regular.ttf")
+    format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source-Code-Pro";
+  src: url("./assets/fonts/source-code-pro/SourceCodePro-Medium.ttf")
+    format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source-Code-Pro";
+  src: url("./assets/fonts/source-code-pro/SourceCodePro-SemiBold.ttf")
+    format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source-Code-Pro";
+  src: url("./assets/fonts/source-code-pro/SourceCodePro-Bold.ttf")
+    format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --color-primary: #de3718;
+  --color-secondary-dark: #292929;
+  --color-gray-text: #777777;
+
+  /* surface */
+  --color-surface: #ffffff;
+  --color-dark-surface: #171717;
+
+  /* outline */
+  --color-outline: #c8c6c5;
+
+  /* font */
+  --font-sans: "Plus-Jakarta-Sans", sans-serif;
+  --font-instrument-sans: "Instrument-Sans", sans-serif;
+  --font-source-code-pro: "Source-Code-Pro", sans-serif;
+
+  --spacing-space-xs: 0.625rem;
+  --spacing-space-sm: 1.25rem;
+  --spacing-space-md: 2.5rem;
+  --spacing-space-lg: 5rem;
+
+  --gap-space-xs: 0.625rem;
+  --gap-space-sm: 1.25rem;
+  --gap-space-md: 2.5rem;
+  --gap-space-lg: 5rem;
+}
+
+@layer base {
+  html {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    font-family: "Plus-Jakarta-Sans", sans-serif;
+    scroll-behavior: smooth;
+    box-sizing: border-box;
+    color: var(--color-secondary-dark);
+  }
+
+  html::-webkit-scrollbar {
+    display: none;
+  }
+
+  body {
+    color: var(--color-base-content);
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+@utility p-space-* {
+  padding: --value(--spacing-space-*);
+}
+
+@utility pt-space-* {
+  padding-top: --value(--spacing-space-*);
+}
+
+@utility pr-space-* {
+  padding-right: --value(--spacing-space-*);
+}
+
+@utility pb-space-* {
+  padding-bottom: --value(--spacing-space-*);
+}
+
+@utility pl-space-* {
+  padding-left: --value(--spacing-space-*);
+}
+
+@utility px-space-* {
+  padding-left: --value(--spacing-space-*);
+  padding-right: --value(--spacing-space-*);
+}
+
+@utility py-space-* {
+  padding-top: --value(--spacing-space-*);
+  padding-bottom: --value(--spacing-space-*);
+}
+
+@utility mt-space-* {
+  margin-top: --value(--spacing-space-*);
+}
+
+@utility mr-space-* {
+  margin-right: --value(--spacing-space-*);
+}
+
+@utility mb-space-* {
+  margin-bottom: --value(--spacing-space-*);
+}
+
+@utility ml-space-* {
+  margin-left: --value(--spacing-space-*);
+}
+
+@utility mx-space-* {
+  margin-left: --value(--spacing-space-*);
+  margin-right: --value(--spacing-space-*);
+}
+
+@utility my-space-* {
+  margin-top: --value(--spacing-space-*);
+  margin-bottom: --value(--spacing-space-*);
+}
+
+@utility m-space-* {
+  margin: --value(--spacing-space-*);
+}
+
+@utility gap-space-* {
+  gap: --value(--gap-space-*);
+}
+
+@utility section-max {
+  max-width: 1280px;
+  margin: 0 auto;
+}
