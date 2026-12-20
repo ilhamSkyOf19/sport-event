@@ -1,5 +1,6 @@
 import { createBrowserRouter } from "react-router-dom";
 import LayoutPage from "../layouts/LayoutPage";
+import HomePage from "../pages/HomePage";
 
 const route = createBrowserRouter([
   {
@@ -12,14 +13,7 @@ const route = createBrowserRouter([
     children: [
       {
         index: true,
-        element: (
-          <div className="bg-dark-surface h-[200vh] w-full pt-20">
-            <div className="bg-dark-surface h-screen w-full text-white">
-              asdas
-            </div>
-            <div className="h-screen w-full bg-red-400">asdas</div>
-          </div>
-        ),
+        element: <HomePage />,
       },
       {
         path: "/event",

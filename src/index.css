@@ -132,6 +132,7 @@
 
   /* outline */
   --color-outline: #c8c6c5;
+  --color-outline-dark: #474746;
 
   /* font */
   --font-sans: "Plus-Jakarta-Sans", sans-serif;
@@ -239,4 +240,17 @@
 @utility section-max {
   max-width: 1280px;
   margin: 0 auto;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 14s linear infinite;
 }
