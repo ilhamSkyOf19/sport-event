@@ -14,6 +14,7 @@ type Props = {
   customSizeIcon?: number;
   customStrokeIcon?: string;
   outlineStyle?: boolean;
+  hoverBlack?: boolean;
 };
 const ButtonPrimary: FC<Props> = ({
   type = "button",
@@ -27,14 +28,16 @@ const ButtonPrimary: FC<Props> = ({
   customSizeIcon = 22,
   customStrokeIcon = "stroke-3",
   outlineStyle,
+  hoverBlack,
 }) => {
   return (
     <button
       type={type}
       className={cn(
         "gap-space-xs flex flex-row items-center justify-start rounded-sm border border-transparent",
-        "hover:bg-surface hover:text-dark-surface",
-        "active:bg-surface active:text-dark-surface",
+        hoverBlack
+          ? "hover:bg-dark-surface hover:text-surface active:bg-dark-surface active:text-surface"
+          : "hover:bg-surface hover:text-dark-surface active:bg-surface active:text-dark-surface",
         "transition-all duration-200 ease-in-out",
         outlineStyle ? "border-surface hover:border-transparent" : classBg,
         !classHeight && !classHeight && "px-space-sm h-12",
@@ -44,7 +47,9 @@ const ButtonPrimary: FC<Props> = ({
         reverseIcon,
       )}
     >
-      <span className="text-sm font-bold uppercase">{label}</span>
+      <span className="font-instrument-sans text-sm font-bold uppercase">
+        {label}
+      </span>
 
       {Icon && <Icon size={customSizeIcon} className={customStrokeIcon} />}
     </button>

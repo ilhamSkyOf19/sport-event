@@ -35,7 +35,7 @@ const HomeSectionOne = () => {
                 firstText={{
                   text: ["sport event platform"],
                 }}
-                secondText="dispora kota metro"
+                secondText={["dispora kota metro"]}
               />
             </div>
 
@@ -64,12 +64,12 @@ const HomeSectionOne = () => {
                 withSlash: true,
                 text: ["5K", "7.5K", "10K"],
               }}
-              secondText="kota metro"
+              secondText={["kota metro"]}
             />
           </div>
 
           <div className="mt-space-md w-full lg:flex-2">
-            <div className="bg-secondary-dark border-outline-dark flex h-110 w-full flex-col items-start justify-start overflow-hidden rounded-md border lg:h-140">
+            <div className="bg-secondary-dark border-outline-dark flex h-110 w-full flex-col items-start justify-start overflow-hidden rounded-md border md:h-200 lg:h-140">
               <div className="group w-full flex-5 overflow-hidden lg:flex-7">
                 <img
                   src={modelOne}
@@ -104,16 +104,23 @@ const HomeSectionOne = () => {
           </div>
         </div>
 
-        <div className="bg-primary py-space-xs flex h-10 w-full items-center justify-center overflow-hidden whitespace-nowrap">
-          <div className="animate-marquee gap-space-md flex w-max flex-row items-center justify-start">
-            {dataRunningText.map((item, index) => (
-              <Fragment key={index}>
-                <p className="text-surface shrink-0 text-xs font-bold tracking-wide">
-                  {item}
-                </p>
+        <div className="bg-primary py-space-xs flex h-10 w-full items-center justify-center overflow-hidden">
+          <div className="animate-marquee flex items-center">
+            {Array.from({ length: 2 }).map((_, group) => (
+              <div
+                key={group}
+                className="marquee-group gap-space-md pr-space-md flex shrink-0 items-center"
+              >
+                {dataRunningText.map((item, index) => (
+                  <Fragment key={index}>
+                    <p className="text-surface shrink-0 text-xs font-bold tracking-wide">
+                      {item}
+                    </p>
 
-                <div className="bg-surface h-1.5 w-1.5 rounded-full" />
-              </Fragment>
+                    <div className="bg-surface h-1.5 w-1.5 shrink-0 rounded-full" />
+                  </Fragment>
+                ))}
+              </div>
             ))}
           </div>
         </div>

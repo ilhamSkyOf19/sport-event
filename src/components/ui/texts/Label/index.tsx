@@ -1,11 +1,24 @@
 import type { FC } from "react";
+import { cn } from "../../../../utils/cn";
 
 type Props = {
   label: string;
+  customBg?: string;
+  customColorText?: string;
 };
-const Label: FC<Props> = ({ label }) => {
+const Label: FC<Props> = ({
+  label,
+  customBg = "bg-primary",
+  customColorText = "text-surface",
+}) => {
   return (
-    <p className="px-space-sm bg-primary text-surface rounded-xs py-1.5 text-xs font-bold uppercase">
+    <p
+      className={cn(
+        "px-space-xs font-instrument-sans rounded-xs py-1 text-xs font-bold uppercase",
+        customBg,
+        customColorText,
+      )}
+    >
       {label}
     </p>
   );
