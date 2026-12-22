@@ -7,7 +7,7 @@ import { eventRunData } from "../../../datas/eventRun.data";
 
 const HomeSectionThree = () => {
   return (
-    <section className="bg-surface-container px-space-sm w-full py-12">
+    <section className="bg-surface-container px-space-sm border-outline w-full border-t py-12">
       <div className="section-max gap-space-sm flex flex-col items-center justify-start">
         <div className="gap-space-xs flex w-full flex-col items-start justify-start">
           <Label label="event olahraga" />

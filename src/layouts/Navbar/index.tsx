@@ -51,7 +51,7 @@ const Navbar = () => {
       <div className="col-span-1 hidden items-center justify-end md:flex">
         <button
           type="button"
-          className="bg-primary px-space-sm py-space-xs rounded-sm transition-transform duration-200 ease-in-out active:scale-95"
+          className="bg-primary px-space-sm h-9 rounded-sm transition-transform duration-200 ease-in-out active:scale-95"
         >
           <span className="text-surface text-xs font-bold uppercase">
             daftar event
