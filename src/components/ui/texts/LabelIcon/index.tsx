@@ -5,19 +5,26 @@ import { cn } from "../../../../utils/cn";
 type Props = {
   icon: LucideIcon;
   small?: boolean;
+  itemsStart?: boolean;
   text: {
     bold?: boolean;
     label?: string;
     value: string;
+    linkBlank?: string;
     grayValue?: boolean;
+    customColorText?: string;
   };
 };
-const LabelIcon: FC<Props> = ({ icon: Icon, text, small }) => {
+const LabelIcon: FC<Props> = ({ icon: Icon, text, small, itemsStart }) => {
   return (
     <div
       className={cn(
         "gap-space-xs flex flex-row justify-start",
-        text.label ? "items-start" : "items-center",
+        itemsStart
+          ? "items-start"
+          : text.label
+            ? "items-start"
+            : "items-center",
       )}
     >
       <Icon
@@ -31,15 +38,34 @@ const LabelIcon: FC<Props> = ({ icon: Icon, text, small }) => {
             {text.label}
           </span>
         )}
-        <span
-          className={cn(
-            text.bold ? "font-semibold" : "font-medium",
-            small ? "text-xs" : "text-md",
-            text.grayValue ? "text-gray-text" : "text-dark-surface",
-          )}
-        >
-          {text.value}
-        </span>
+
+        {text.linkBlank ? (
+          <a
+            className={cn(
+              "hover:text-primary active:text-primary transition-all duration-200 ease-in-out",
+              text.bold ? "font-semibold" : "font-medium",
+              small ? "text-xs" : "text-md",
+              text.customColorText ??
+                (text.grayValue ? "text-gray-text" : "text-dark-surface"),
+            )}
+            href={text.linkBlank}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {text.value}
+          </a>
+        ) : (
+          <span
+            className={cn(
+              text.bold ? "font-semibold" : "font-medium",
+              small ? "text-xs" : "text-md",
+              text.customColorText ??
+                (text.grayValue ? "text-gray-text" : "text-dark-surface"),
+            )}
+          >
+            {text.value}
+          </span>
+        )}
       </div>
     </div>
   );

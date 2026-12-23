@@ -5,7 +5,7 @@ const Navbar = () => {
   const { isShowMenu, handleToogleNavbar } = useNavbar();
 
   return (
-    <div className="bg-surface px-space-sm border-outline fixed top-0 left-0 z-50 flex h-20 w-full flex-row items-center justify-between border-b md:grid md:grid-cols-3">
+    <nav className="bg-surface px-space-sm border-outline fixed top-0 left-0 z-50 flex h-20 w-full flex-row items-center justify-between border-b md:grid md:grid-cols-3">
       <div className="flex flex-2 flex-col items-start justify-start md:col-span-1 md:flex-auto">
         <h1 className="font-instrument-sans text-md leading-4 font-bold uppercase">
           metro sport event
@@ -58,7 +58,7 @@ const Navbar = () => {
           </span>
         </button>
       </div>
-    </div>
+    </nav>
   );
 };
 
