@@ -2,15 +2,30 @@ import { ArrowRight, Calendar, Clock, MapPin } from "lucide-react";
 import Label from "../../ui/texts/Label";
 import LabelIcon from "../../ui/texts/LabelIcon";
 import { formatCurrency } from "../../../utils/format";
-import type { EventRun } from "../../../models/eventRun.model";
+import type { EventSport } from "../../../models/eventSport.model";
+import { Fragment } from "react";
 
-interface CardEventRunProps {
-  event: EventRun;
+const categoryLabel: Record<number, string> = {
+  2: "Running",
+  3: "Cycling",
+  4: "Football",
+  5: "Badminton",
+  6: "Volleyball",
+};
+
+export const distanceLabel: Record<number, string> = {
+  2: "5K",
+  3: "10K",
+  4: "7.5K",
+};
+
+interface CardEventSportProps {
+  event: EventSport;
 }
 
-const CardEventRun = ({ event }: CardEventRunProps) => {
+const CardEventSport = ({ event }: CardEventSportProps) => {
   return (
-    <div className="border-outline hover:border-primary bg-surface col-span-1 flex flex-col items-start justify-between overflow-hidden rounded-sm border transition-all duration-200 ease-in-out">
+    <div className="border-outline hover:border-primary bg-surface col-span-1 flex flex-col items-start justify-between overflow-hidden rounded-md border transition-all duration-200 ease-in-out">
       {/* Poster */}
       <div className="group relative h-60 w-full overflow-hidden">
         <img
@@ -35,7 +50,9 @@ const CardEventRun = ({ event }: CardEventRunProps) => {
 
         {/* Kategori */}
         <div className="absolute top-2 left-2 z-10">
-          <Label label={event.category} />
+          <Label
+            label={categoryLabel[event.category] ?? "Kategori Tidak Diketahui"}
+          />
         </div>
       </div>
 
@@ -43,14 +60,36 @@ const CardEventRun = ({ event }: CardEventRunProps) => {
       <div className="p-space-sm gap-space-xs flex w-full flex-col items-start justify-start">
         <div className="flex w-full flex-row items-center justify-between">
           <Label
-            label={event.status}
+            label={
+              event.status === 2
+                ? "Tersedia & Akan Datang"
+                : event.status === 3
+                  ? "Pendaftaran Dibuka"
+                  : event.status === 4
+                    ? "Segera Dibuka"
+                    : "Sudah Lewat / Selesai"
+            }
             customBg={event.statusColor.bg}
             customColorText={event.statusColor.text}
           />
 
-          <span className="text-outline-dark text-xs font-bold">
-            {event.distance}
-          </span>
+          {event.distance && event.distance.length > 0 && (
+            <div className="gap-space-xs font-source-code-pro flex flex-row items-center justify-start">
+              {event.distance.map((item, index) => (
+                <Fragment key={item}>
+                  <span className="text-outline-dark text-xs font-bold">
+                    {distanceLabel[item] ?? "Unknown"}
+                  </span>
+
+                  {index + 1 !== event.distance!.length && (
+                    <span className="text-outline-dark text-xs font-bold">
+                      /
+                    </span>
+                  )}
+                </Fragment>
+              ))}
+            </div>
+          )}
         </div>
 
         <h3 className="font-instrument-sans text-2xl font-extrabold uppercase">
@@ -108,4 +147,4 @@ const CardEventRun = ({ event }: CardEventRunProps) => {
   );
 };
 
-export default CardEventRun;
+export default CardEventSport;

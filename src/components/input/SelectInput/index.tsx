@@ -3,21 +3,25 @@ import type { FC } from "react";
 import { cn } from "../../../utils/cn";
 
 type Props = {
-  placeholder?: string;
-  defaultValue?: string;
-  select: { value: string; label: string }[];
+  data: { value: string | number; label: string }[];
   customWidth?: string;
+  placeholder?: string;
+  select: string | number | null;
+  handleSelect: (value: string | number) => void;
 };
+
 const SelectInput: FC<Props> = ({
+  data,
+  customWidth = "w-full",
   placeholder,
   select,
-  defaultValue,
-  customWidth = "w-full",
+  handleSelect,
 }) => {
   return (
     <div className={cn("relative", customWidth)}>
       <select
-        defaultValue={defaultValue}
+        value={select ?? ""}
+        onChange={(e) => handleSelect(e.target.value)}
         className="bg-surface px-space-sm border-outline focus:ring-primary h-11 w-full cursor-pointer appearance-none rounded-sm border text-sm outline-none focus:ring-2"
       >
         {placeholder && (
@@ -26,7 +30,7 @@ const SelectInput: FC<Props> = ({
           </option>
         )}
 
-        {select.map((item, index) => (
+        {data.map((item, index) => (
           <option key={index} value={item.value}>
             {item.label}
           </option>

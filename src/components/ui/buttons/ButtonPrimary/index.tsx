@@ -15,6 +15,8 @@ type Props = {
   customStrokeIcon?: string;
   outlineStyle?: boolean;
   hoverBlack?: boolean;
+  customOutlineColor?: string;
+  callBack?: () => void;
 };
 const ButtonPrimary: FC<Props> = ({
   type = "button",
@@ -29,17 +31,22 @@ const ButtonPrimary: FC<Props> = ({
   customStrokeIcon = "stroke-3",
   outlineStyle,
   hoverBlack,
+  customOutlineColor = "border-surface",
+  callBack,
 }) => {
   return (
     <button
       type={type}
+      onClick={() => callBack?.()}
       className={cn(
-        "gap-space-xs flex flex-row items-center justify-start rounded-sm border border-transparent",
+        "gap-space-xs flex shrink-0 flex-row items-center justify-center rounded-sm border border-transparent",
         hoverBlack
           ? "hover:bg-dark-surface hover:text-surface active:bg-dark-surface active:text-surface"
           : "hover:bg-surface hover:text-dark-surface active:bg-surface active:text-dark-surface",
         "transition-all duration-200 ease-in-out",
-        outlineStyle ? "border-surface hover:border-transparent" : classBg,
+        outlineStyle
+          ? ` ${customOutlineColor} hover:border-transparent`
+          : classBg,
         !classHeight && !classHeight && "px-space-sm h-12",
         classTextColor,
         classHeight,

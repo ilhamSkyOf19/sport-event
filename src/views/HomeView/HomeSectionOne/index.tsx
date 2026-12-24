@@ -23,7 +23,7 @@ const HomeSectionOne = () => {
   const tahun = tanggal.getFullYear();
 
   return (
-    <section id="home" className="bg-dark-surface w-full pt-32">
+    <section id="home" className="bg-dark-surface w-full pt-28">
       <div className="section-max gap-space-lg flex flex-col items-center justify-between">
         <div className="lg:gap-space-lg px-space-sm flex flex-col items-center justify-start lg:flex-row">
           <div className="flex flex-col items-start justify-start lg:flex-3">
@@ -68,7 +68,7 @@ const HomeSectionOne = () => {
             />
           </div>
 
-          <div className="mt-space-md w-full lg:flex-2">
+          <div className="mt-space-md w-full lg:mt-0 lg:flex-2">
             <div className="bg-secondary-dark border-outline-dark flex h-110 w-full flex-col items-start justify-start overflow-hidden rounded-md border md:h-200 lg:h-140">
               <div className="group w-full flex-5 overflow-hidden lg:flex-7">
                 <img

@@ -1,19 +1,29 @@
 import { SearchIcon, X } from "lucide-react";
-import useSearchInput from "./useSearchInput";
 import type { FC } from "react";
 import { cn } from "../../../utils/cn";
 
 type Props = {
   placeholder: string;
   customWidth?: string;
+  customBg?: string;
+  search: string;
+  handleSetSearch: (value: string) => void;
+  handleReset: () => void;
 };
-const SearchInput: FC<Props> = ({ placeholder, customWidth = "w-full" }) => {
-  const { handleSetSearchValue, searchValue, handleReset } = useSearchInput();
+const SearchInput: FC<Props> = ({
+  placeholder,
+  customWidth = "w-full",
+  customBg = "bg-surface",
+  handleSetSearch,
+  search,
+  handleReset,
+}) => {
   return (
     <div
       className={cn(
-        "border-outline bg-surface gap-space-sm px-space-xs focus-within:ring-primary flex h-11 flex-row items-center justify-start rounded-sm border focus-within:ring-2",
+        "border-outline gap-space-sm px-space-xs focus-within:ring-primary flex h-11 flex-row items-center justify-start rounded-sm border focus-within:ring-2",
         customWidth,
+        customBg,
       )}
     >
       <label htmlFor="input" className="">
@@ -23,14 +33,14 @@ const SearchInput: FC<Props> = ({ placeholder, customWidth = "w-full" }) => {
       <input
         name="input"
         type="text"
-        value={searchValue}
-        onChange={(e) => handleSetSearchValue(e.target.value)}
+        value={search}
+        onChange={(e) => handleSetSearch(e.target.value)}
         className="placeholder:text-gray-text h-full w-full text-sm outline-none"
         placeholder={placeholder}
       />
 
       <div className="h-full">
-        {searchValue !== "" && (
+        {search !== "" && (
           <button
             type="button"
             onClick={() => handleReset()}

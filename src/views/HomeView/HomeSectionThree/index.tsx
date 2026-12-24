@@ -1,11 +1,23 @@
-import CardEventRun from "../../../components/cards/CardEventRun";
+import CardEventSport from "../../../components/cards/CardEventSport";
 import SearchInput from "../../../components/input/SearchInput";
 import SelectButtonInput from "../../../components/input/SelectButtonInput";
 import SelectInput from "../../../components/input/SelectInput";
 import Label from "../../../components/ui/texts/Label";
-import { eventRunData } from "../../../datas/eventRun.data";
+import { cabor, statusEvent } from "../../../utils/constant";
+import useHomeSectionThree from "./useHomeSectionThree";
 
 const HomeSectionThree = () => {
+  const {
+    handleResetSearch,
+    handleSetSearch,
+    search,
+    eventValue,
+    handleSetValueEvent,
+    handleSetValueStatusEvent,
+    statusEventValue,
+    events,
+  } = useHomeSectionThree();
+
   return (
     <section className="bg-surface-container px-space-sm border-outline w-full border-t py-12">
       <div className="section-max gap-space-sm flex flex-col items-center justify-start">
@@ -18,68 +30,35 @@ const HomeSectionThree = () => {
 
             <div className="gap-space-xs flex w-full flex-col items-start justify-start md:flex-row lg:w-auto">
               <SearchInput
+                handleReset={handleResetSearch}
+                handleSetSearch={handleSetSearch}
+                search={search}
                 placeholder="Cari nama event..."
                 customWidth="w-full md:w-70"
               />
 
               <SelectInput
                 customWidth="w-full md:w-auto"
-                defaultValue="all"
-                select={[
-                  {
-                    label: "Semua Status",
-                    value: "all",
-                  },
-                  {
-                    label: "Pendaftaran Dibuka",
-                    value: "open",
-                  },
-                  {
-                    label: "Segera Dibuka",
-                    value: "coming",
-                  },
-                  {
-                    label: "Pendaftaran Ditutup",
-                    value: "close",
-                  },
-                ]}
+                handleSelect={handleSetValueStatusEvent}
+                select={statusEventValue}
+                data={statusEvent}
               />
             </div>
           </div>
         </div>
 
         <SelectButtonInput
-          select={[
-            {
-              label: "semua",
-              value: "all",
-            },
-            {
-              label: "running",
-              value: "running",
-            },
-            {
-              label: "cycling",
-              value: "cycling",
-            },
-            {
-              label: "football",
-              value: "football",
-            },
-            {
-              label: "badminton",
-              value: "badminton",
-            },
-            {
-              label: "volleyball",
-              value: "volleyball",
-            },
-          ]}
+          handleSelect={handleSetValueEvent}
+          select={eventValue}
+          data={cabor.map((item) => ({
+            label: item.label,
+            value: item.id,
+          }))}
         />
 
         <div className="gap-space-sm mt-space-sm grid w-full grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-          {eventRunData.map((item, index) => (
-            <CardEventRun key={index} event={item} />
+          {events.map((item, index) => (
+            <CardEventSport key={index} event={item} />
           ))}
         </div>
       </div>
