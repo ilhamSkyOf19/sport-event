@@ -4,7 +4,7 @@ import { formatNumberPadStart } from "../../../utils/format";
 
 const EventSectionOne = () => {
   return (
-    <section id="home" className="bg-dark-surface pb-space-md w-full pt-28">
+    <section id="home" className="bg-dark-surface pb-space-md w-full pt-32">
       <div className="section-max gap-space-sm px-space-sm flex w-full flex-col items-start justify-start lg:flex-row lg:items-end lg:justify-end">
         <div className="flex flex-col items-start justify-start lg:flex-3">
           <div className="gap-space-xs flex flex-col items-start justify-start">

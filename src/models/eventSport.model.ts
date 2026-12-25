@@ -1,5 +1,5 @@
 export interface EventSport {
-  id: string;
+  id: number;
   title: string;
   category: number;
   cabor: string;

@@ -5,6 +5,7 @@ import { formatCurrency } from "../../../utils/format";
 import type { EventSport } from "../../../models/eventSport.model";
 import { Fragment } from "react";
 import { cn } from "../../../utils/cn";
+import { Link } from "react-router-dom";
 
 const categoryLabel: Record<number, string> = {
   2: "Running",
@@ -26,7 +27,8 @@ interface CardEventSportProps {
 
 const CardEventSport = ({ event }: CardEventSportProps) => {
   return (
-    <div
+    <Link
+      to={`/event/${event.id}`}
       className={cn(
         "border-outline hover:border-primary bg-surface col-span-1 flex flex-col items-start justify-between overflow-hidden rounded-md border transition-all duration-200 ease-in-out",
         event.status === 5 && "grayscale",
@@ -149,7 +151,7 @@ const CardEventSport = ({ event }: CardEventSportProps) => {
           />
         </div>
       </div>
-    </div>
+    </Link>
   );
 };
 

@@ -23,7 +23,7 @@ const HomeSectionOne = () => {
   const tahun = tanggal.getFullYear();
 
   return (
-    <section id="home" className="bg-dark-surface w-full pt-28">
+    <section id="home" className="bg-dark-surface w-full pt-32">
       <div className="section-max gap-space-lg flex flex-col items-center justify-between">
         <div className="lg:gap-space-lg px-space-sm flex flex-col items-center justify-start lg:flex-row">
           <div className="flex flex-col items-start justify-start lg:flex-3">

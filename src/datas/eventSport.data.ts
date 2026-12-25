@@ -9,7 +9,7 @@ export const eventSportData: EventSport[] = [
   // RUNNING
   // ==========================================
   {
-    id: "metro-merdeka-5k",
+    id: 1,
     title: "Metro Merdeka 5K Fun Run",
     category: 2,
     cabor: "Running",
@@ -26,7 +26,7 @@ export const eventSportData: EventSport[] = [
     poster: posterMetroMerdeka,
   },
   {
-    id: "metro-city-run",
+    id: 2,
     title: "Metro City Run 2027",
     category: 2,
     cabor: "Running",
@@ -43,7 +43,7 @@ export const eventSportData: EventSport[] = [
     poster: posterMetroCity,
   },
   {
-    id: "metro-night-run",
+    id: 3,
     title: "Metro Night Run 2027",
     category: 2,
     cabor: "Running",
@@ -60,7 +60,7 @@ export const eventSportData: EventSport[] = [
     poster: posterMetroNight,
   },
   {
-    id: "metro-sunrise-run",
+    id: 4,
     title: "Metro Sunrise Run 2027",
     category: 2,
     cabor: "Running",
@@ -77,7 +77,7 @@ export const eventSportData: EventSport[] = [
     poster: posterMetroCity,
   },
   {
-    id: "lampung-charity-run",
+    id: 5,
     title: "Lampung Charity Run 2027",
     category: 2,
     cabor: "Running",
@@ -94,7 +94,7 @@ export const eventSportData: EventSport[] = [
     poster: posterMetroMerdeka,
   },
   {
-    id: "metro-independence-run-2026",
+    id: 6,
     title: "Metro Independence Run 2026",
     category: 2,
     cabor: "Running",
@@ -111,7 +111,7 @@ export const eventSportData: EventSport[] = [
     poster: posterMetroMerdeka,
   },
   {
-    id: "metro-color-run-2026",
+    id: 7,
     title: "Metro Color Run 2026",
     category: 2,
     cabor: "Running",
@@ -128,7 +128,7 @@ export const eventSportData: EventSport[] = [
     poster: posterMetroCity,
   },
   {
-    id: "lampung-trail-run-2026",
+    id: 8,
     title: "Lampung Trail Run 2026",
     category: 2,
     cabor: "Running",
@@ -149,7 +149,7 @@ export const eventSportData: EventSport[] = [
   // CYCLING
   // ==========================================
   {
-    id: "lampung-cycling-day",
+    id: 9,
     title: "Lampung Cycling Day 2027",
     category: 3,
     cabor: "Cycling",
@@ -165,7 +165,7 @@ export const eventSportData: EventSport[] = [
     poster: posterMetroCity,
   },
   {
-    id: "metro-gran-fondo",
+    id: 10,
     title: "Metro Gran Fondo 2027",
     category: 3,
     cabor: "Cycling",
@@ -181,7 +181,7 @@ export const eventSportData: EventSport[] = [
     poster: posterMetroMerdeka,
   },
   {
-    id: "lampung-bike-festival-2026",
+    id: 11,
     title: "Lampung Bike Festival 2026",
     category: 3,
     cabor: "Cycling",
@@ -201,7 +201,7 @@ export const eventSportData: EventSport[] = [
   // FOOTBALL
   // ==========================================
   {
-    id: "metro-futsal-cup",
+    id: 12,
     title: "Metro Futsal Cup 2027",
     category: 4,
     cabor: "Football",
@@ -217,7 +217,7 @@ export const eventSportData: EventSport[] = [
     poster: posterMetroMerdeka,
   },
   {
-    id: "metro-football-championship",
+    id: 13,
     title: "Metro Football Championship 2027",
     category: 4,
     cabor: "Football",
@@ -233,7 +233,7 @@ export const eventSportData: EventSport[] = [
     poster: posterMetroCity,
   },
   {
-    id: "metro-futsal-cup-2026",
+    id: 14,
     title: "Metro Futsal Championship 2026",
     category: 4,
     cabor: "Football",
@@ -253,7 +253,7 @@ export const eventSportData: EventSport[] = [
   // BADMINTON
   // ==========================================
   {
-    id: "metro-badminton-open",
+    id: 15,
     title: "Metro Badminton Open 2027",
     category: 5,
     cabor: "Badminton",
@@ -269,7 +269,7 @@ export const eventSportData: EventSport[] = [
     poster: posterMetroNight,
   },
   {
-    id: "lampung-badminton-cup",
+    id: 16,
     title: "Lampung Badminton Cup 2027",
     category: 5,
     cabor: "Badminton",
@@ -285,7 +285,7 @@ export const eventSportData: EventSport[] = [
     poster: posterMetroCity,
   },
   {
-    id: "metro-badminton-open-2026",
+    id: 17,
     title: "Metro Badminton Open 2026",
     category: 5,
     cabor: "Badminton",
@@ -305,7 +305,7 @@ export const eventSportData: EventSport[] = [
   // VOLLEYBALL
   // ==========================================
   {
-    id: "metro-volleyball-cup",
+    id: 18,
     title: "Metro Volleyball Cup 2027",
     category: 6,
     cabor: "Volleyball",
@@ -321,7 +321,7 @@ export const eventSportData: EventSport[] = [
     poster: posterMetroCity,
   },
   {
-    id: "lampung-volleyball-league",
+    id: 19,
     title: "Lampung Volleyball League 2027",
     category: 6,
     cabor: "Volleyball",
@@ -337,7 +337,7 @@ export const eventSportData: EventSport[] = [
     poster: posterMetroMerdeka,
   },
   {
-    id: "metro-volleyball-cup-2026",
+    id: 20,
     title: "Metro Volleyball Championship 2026",
     category: 6,
     cabor: "Volleyball",
