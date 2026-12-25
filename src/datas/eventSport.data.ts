@@ -5,6 +5,9 @@ import posterMetroCity from "../assets/poster/Metro City Run 2027.webp";
 import posterMetroNight from "../assets/poster/Metro Night Run 2027.webp";
 
 export const eventSportData: EventSport[] = [
+  // ==========================================
+  // RUNNING
+  // ==========================================
   {
     id: "metro-merdeka-5k",
     title: "Metro Merdeka 5K Fun Run",
@@ -57,6 +60,95 @@ export const eventSportData: EventSport[] = [
     poster: posterMetroNight,
   },
   {
+    id: "metro-sunrise-run",
+    title: "Metro Sunrise Run 2027",
+    category: 2,
+    cabor: "Running",
+    status: 3,
+    statusColor: {
+      bg: "bg-emerald-100",
+      text: "text-emerald-700",
+    },
+    distance: [2, 4],
+    date: "11 April 2027",
+    location: "Taman Merdeka, Kota Metro",
+    deadline: "4 April 2027",
+    price: 100000,
+    poster: posterMetroCity,
+  },
+  {
+    id: "lampung-charity-run",
+    title: "Lampung Charity Run 2027",
+    category: 2,
+    cabor: "Running",
+    status: 2,
+    statusColor: {
+      bg: "bg-blue-100",
+      text: "text-blue-700",
+    },
+    distance: [3],
+    date: "20 Juni 2027",
+    location: "Islamic Center, Kota Metro",
+    deadline: "12 Juni 2027",
+    price: 85000,
+    poster: posterMetroMerdeka,
+  },
+  {
+    id: "metro-independence-run-2026",
+    title: "Metro Independence Run 2026",
+    category: 2,
+    cabor: "Running",
+    status: 5,
+    statusColor: {
+      bg: "bg-gray-100",
+      text: "text-gray-600",
+    },
+    distance: [2, 3],
+    date: "17 Agustus 2026",
+    location: "Taman Merdeka, Kota Metro",
+    deadline: "10 Agustus 2026",
+    price: 100000,
+    poster: posterMetroMerdeka,
+  },
+  {
+    id: "metro-color-run-2026",
+    title: "Metro Color Run 2026",
+    category: 2,
+    cabor: "Running",
+    status: 5,
+    statusColor: {
+      bg: "bg-gray-100",
+      text: "text-gray-600",
+    },
+    distance: [2],
+    date: "21 Juni 2026",
+    location: "Lapangan Samber, Kota Metro",
+    deadline: "14 Juni 2026",
+    price: 90000,
+    poster: posterMetroCity,
+  },
+  {
+    id: "lampung-trail-run-2026",
+    title: "Lampung Trail Run 2026",
+    category: 2,
+    cabor: "Running",
+    status: 5,
+    statusColor: {
+      bg: "bg-gray-100",
+      text: "text-gray-600",
+    },
+    distance: [4],
+    date: "12 Juli 2026",
+    location: "Kawasan Gunung Betung, Lampung",
+    deadline: "5 Juli 2026",
+    price: 175000,
+    poster: posterMetroNight,
+  },
+
+  // ==========================================
+  // CYCLING
+  // ==========================================
+  {
     id: "lampung-cycling-day",
     title: "Lampung Cycling Day 2027",
     category: 3,
@@ -72,6 +164,42 @@ export const eventSportData: EventSport[] = [
     price: 100000,
     poster: posterMetroCity,
   },
+  {
+    id: "metro-gran-fondo",
+    title: "Metro Gran Fondo 2027",
+    category: 3,
+    cabor: "Cycling",
+    status: 2,
+    statusColor: {
+      bg: "bg-blue-100",
+      text: "text-blue-700",
+    },
+    date: "18 April 2027",
+    location: "Kota Metro, Lampung",
+    deadline: "10 April 2027",
+    price: 200000,
+    poster: posterMetroMerdeka,
+  },
+  {
+    id: "lampung-bike-festival-2026",
+    title: "Lampung Bike Festival 2026",
+    category: 3,
+    cabor: "Cycling",
+    status: 5,
+    statusColor: {
+      bg: "bg-gray-100",
+      text: "text-gray-600",
+    },
+    date: "9 Agustus 2026",
+    location: "Lapangan Samber, Kota Metro",
+    deadline: "2 Agustus 2026",
+    price: 125000,
+    poster: posterMetroCity,
+  },
+
+  // ==========================================
+  // FOOTBALL
+  // ==========================================
   {
     id: "metro-futsal-cup",
     title: "Metro Futsal Cup 2027",
@@ -89,6 +217,42 @@ export const eventSportData: EventSport[] = [
     poster: posterMetroMerdeka,
   },
   {
+    id: "metro-football-championship",
+    title: "Metro Football Championship 2027",
+    category: 4,
+    cabor: "Football",
+    status: 3,
+    statusColor: {
+      bg: "bg-emerald-100",
+      text: "text-emerald-700",
+    },
+    date: "25 April 2027",
+    location: "Stadion Tejosari, Kota Metro",
+    deadline: "18 April 2027",
+    price: 350000,
+    poster: posterMetroCity,
+  },
+  {
+    id: "metro-futsal-cup-2026",
+    title: "Metro Futsal Championship 2026",
+    category: 4,
+    cabor: "Football",
+    status: 5,
+    statusColor: {
+      bg: "bg-gray-100",
+      text: "text-gray-600",
+    },
+    date: "15 November 2026",
+    location: "GOR Tejosari, Kota Metro",
+    deadline: "8 November 2026",
+    price: 200000,
+    poster: posterMetroNight,
+  },
+
+  // ==========================================
+  // BADMINTON
+  // ==========================================
+  {
     id: "metro-badminton-open",
     title: "Metro Badminton Open 2027",
     category: 5,
@@ -105,6 +269,42 @@ export const eventSportData: EventSport[] = [
     poster: posterMetroNight,
   },
   {
+    id: "lampung-badminton-cup",
+    title: "Lampung Badminton Cup 2027",
+    category: 5,
+    cabor: "Badminton",
+    status: 2,
+    statusColor: {
+      bg: "bg-blue-100",
+      text: "text-blue-700",
+    },
+    date: "16 Mei 2027",
+    location: "GOR Sukung, Kotabumi",
+    deadline: "8 Mei 2027",
+    price: 150000,
+    poster: posterMetroCity,
+  },
+  {
+    id: "metro-badminton-open-2026",
+    title: "Metro Badminton Open 2026",
+    category: 5,
+    cabor: "Badminton",
+    status: 5,
+    statusColor: {
+      bg: "bg-gray-100",
+      text: "text-gray-600",
+    },
+    date: "20 September 2026",
+    location: "GOR Tejosari, Kota Metro",
+    deadline: "12 September 2026",
+    price: 100000,
+    poster: posterMetroNight,
+  },
+
+  // ==========================================
+  // VOLLEYBALL
+  // ==========================================
+  {
     id: "metro-volleyball-cup",
     title: "Metro Volleyball Cup 2027",
     category: 6,
@@ -119,5 +319,37 @@ export const eventSportData: EventSport[] = [
     deadline: "7 Maret 2027",
     price: 300000,
     poster: posterMetroCity,
+  },
+  {
+    id: "lampung-volleyball-league",
+    title: "Lampung Volleyball League 2027",
+    category: 6,
+    cabor: "Volleyball",
+    status: 3,
+    statusColor: {
+      bg: "bg-emerald-100",
+      text: "text-emerald-700",
+    },
+    date: "30 Mei 2027",
+    location: "GOR Sukung, Kotabumi",
+    deadline: "22 Mei 2027",
+    price: 275000,
+    poster: posterMetroMerdeka,
+  },
+  {
+    id: "metro-volleyball-cup-2026",
+    title: "Metro Volleyball Championship 2026",
+    category: 6,
+    cabor: "Volleyball",
+    status: 5,
+    statusColor: {
+      bg: "bg-gray-100",
+      text: "text-gray-600",
+    },
+    date: "4 Oktober 2026",
+    location: "GOR Tejosari, Kota Metro",
+    deadline: "26 September 2026",
+    price: 250000,
+    poster: posterMetroNight,
   },
 ];

@@ -9,6 +9,7 @@ import ButtonPrimary from "../../../components/ui/buttons/ButtonPrimary";
 import { type CaborForComponent } from "../../../models/cabor.model";
 import { jarakLomba, statusEvent } from "../../../utils/constant";
 import CardEventSport from "../../../components/cards/CardEventSport";
+import { CalendarX, HistoryIcon } from "lucide-react";
 
 const EventSectionTwo = () => {
   const {
@@ -105,42 +106,83 @@ const EventSectionTwo = () => {
               <p>
                 Menampilkan{" "}
                 <span className="mx-space-xs font-source-code-pro font-bold">
-                  {formatNumber(7)}
+                  {formatNumber(events.length)}
                 </span>{" "}
                 event
               </p>
 
-              <div className="gap-space-xs flex flex-row items-center justify-start">
-                <span className="text-gray-text text-sm font-bold uppercase">
+              <div className="gap-space-xs flex flex-row items-center justify-start text-xs">
+                <span className="text-gray-text font-bold uppercase">
                   urutan:
                 </span>
-                <span className="text-gray-text text-sm font-bold uppercase">
+                <span className="text-gray-text font-bold uppercase">
                   terbaru
                 </span>
               </div>
             </div>
 
-            <div className="gap-space-xs flex w-full flex-col items-start justify-start">
-              <div className="gap-space-xs flex w-full flex-row items-center justify-between">
-                <div className="gap-space-xs flex flex-row items-center justify-start">
-                  <div className="bg-primary h-3 w-3 shrink-0 rounded-full" />
+            {events.length === 0 &&
+            (!pastEvents || pastEvents?.length === 0) ? (
+              <EmptyComponent callback={() => handleResetParams()} />
+            ) : (
+              <>
+                <div className="gap-space-xs pb-space-md border-outline flex w-full flex-col items-start justify-start border-b">
+                  <div className="gap-space-xs flex w-full flex-row items-center justify-between">
+                    {statusEventParams !== 5 ? (
+                      <div className="gap-space-xs flex flex-row items-center justify-start">
+                        <div className="bg-primary h-3 w-3 shrink-0 rounded-full" />
 
-                  <span className="font-instrument-sans text-2xl font-extrabold uppercase">
-                    event Tersedia & Akan Datang
-                  </span>
+                        <span className="font-instrument-sans text-2xl font-extrabold uppercase">
+                          event Tersedia & Akan Datang
+                        </span>
+                      </div>
+                    ) : (
+                      <div className="gap-space-xs flex flex-row items-center justify-start">
+                        <HistoryIcon />
+
+                        <span className="font-instrument-sans text-2xl font-extrabold uppercase">
+                          event yang sudah lewat
+                        </span>
+                      </div>
+                    )}
+
+                    <p className="text-gray-text font-source-code-pro text-md font-semibold">
+                      {formatNumber(events.length)} Event
+                    </p>
+                  </div>
+
+                  <div className="gap-space-sm mt-space-sm grid w-full grid-cols-1 md:grid-cols-2">
+                    {events.map((item, index) => (
+                      <CardEventSport key={index} event={item} />
+                    ))}
+                  </div>
                 </div>
 
-                <p className="text-gray-text font-source-code-pro text-md font-semibold">
-                  {formatNumber(4)} Event
-                </p>
-              </div>
+                {pastEvents && (
+                  <div className="gap-space-xs pb-space-md flex w-full flex-col items-start justify-start">
+                    <div className="gap-space-xs flex w-full flex-row items-center justify-between">
+                      <div className="gap-space-xs flex flex-row items-center justify-start">
+                        <HistoryIcon />
 
-              <div className="gap-space-sm mt-space-sm grid w-full grid-cols-1 md:grid-cols-2">
-                {events.map((item, index) => (
-                  <CardEventSport key={index} event={item} />
-                ))}
-              </div>
-            </div>
+                        <span className="font-instrument-sans text-2xl font-extrabold uppercase">
+                          event yang sudah lewat
+                        </span>
+                      </div>
+
+                      <p className="text-gray-text font-source-code-pro text-md font-semibold">
+                        {formatNumber(pastEvents.length)} Event
+                      </p>
+                    </div>
+
+                    <div className="gap-space-sm mt-space-sm grid w-full grid-cols-1 md:grid-cols-2">
+                      {pastEvents.map((item, index) => (
+                        <CardEventSport key={index} event={item} />
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </>
+            )}
           </div>
         </div>
       </div>
@@ -171,8 +213,10 @@ const ButtonCategory: FC<ButtonCategoryProps> = ({
       onClick={() => handleIsActive(id)}
       type="button"
       className={cn(
-        "gap-space-xs px-space-xs border-outline hover:bg-dark-surface group hover:border-primary flex h-9 w-full flex-row items-center justify-between rounded-md border transition-all duration-200 ease-in-out",
-        isActive ? "bg-dark-surface" : "active:border-primary",
+        "gap-space-xs px-space-xs border-outline group flex h-9 w-full flex-row items-center justify-between rounded-md border transition-all duration-200 ease-in-out",
+        isActive
+          ? "bg-dark-surface"
+          : "active:border-primary hover:border-primary",
       )}
     >
       <div className="gap-space-xs flex flex-row items-center justify-start">
@@ -200,6 +244,32 @@ const ButtonCategory: FC<ButtonCategoryProps> = ({
         {formatNumber(count)}
       </span>
     </button>
+  );
+};
+
+type EmptyComponentProps = {
+  callback: () => void;
+};
+
+const EmptyComponent: FC<EmptyComponentProps> = ({ callback }) => {
+  return (
+    <div className="bg-surface py-space-md gap-space-sm md:gap-space-xs px-space-md border-outline flex w-full flex-col items-center justify-center rounded-md border">
+      <CalendarX size={50} className="text-gray-text stroke-2" />
+
+      <span className="font-instrument-sans text-center text-xl font-extrabold uppercase">
+        belum ada event <br className="md:hidden" /> pada kategori ini
+      </span>
+
+      <span className="text-gray-text text-center text-sm md:w-2/3">
+        Saat ini belum ada jadwal event aktif maupun arsip untuk cabang olahraga
+        atau kata kunci yang Anda pilih.
+      </span>
+
+      <ButtonPrimary
+        label="tampilkan semua event"
+        callBack={() => callback()}
+      />
+    </div>
   );
 };
 export default EventSectionTwo;

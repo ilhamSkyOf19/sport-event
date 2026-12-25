@@ -4,6 +4,7 @@ import LabelIcon from "../../ui/texts/LabelIcon";
 import { formatCurrency } from "../../../utils/format";
 import type { EventSport } from "../../../models/eventSport.model";
 import { Fragment } from "react";
+import { cn } from "../../../utils/cn";
 
 const categoryLabel: Record<number, string> = {
   2: "Running",
@@ -25,7 +26,12 @@ interface CardEventSportProps {
 
 const CardEventSport = ({ event }: CardEventSportProps) => {
   return (
-    <div className="border-outline hover:border-primary bg-surface col-span-1 flex flex-col items-start justify-between overflow-hidden rounded-md border transition-all duration-200 ease-in-out">
+    <div
+      className={cn(
+        "border-outline hover:border-primary bg-surface col-span-1 flex flex-col items-start justify-between overflow-hidden rounded-md border transition-all duration-200 ease-in-out",
+        event.status === 5 && "grayscale",
+      )}
+    >
       {/* Poster */}
       <div className="group relative h-60 w-full overflow-hidden">
         <img

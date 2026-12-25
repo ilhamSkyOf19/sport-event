@@ -34,9 +34,8 @@ const useEventSectionTwo = () => {
   // Event awal secara acak, hanya status pendaftaran dibuka
   const [initialEvents] = useState(() =>
     [...eventSportData]
-      .filter((item) => item.status === 3)
-      .sort(() => Math.random() - 0.5)
-      .slice(0, 4),
+      .filter((item) => item.status !== 5)
+      .sort(() => Math.random() - 0.5),
   );
 
   // Filter event berdasarkan query params dan pencarian
@@ -74,17 +73,26 @@ const useEventSectionTwo = () => {
     return result;
   }, [caborParams, statusEventParams, jarakLombaParams, search]);
 
+  const filteredEventsNoPass = useMemo(() => {
+    if (statusEventParams !== 5) {
+      return filteredEvents.filter((item) => item.status !== 5);
+    } else {
+      return filteredEvents;
+    }
+  }, [filteredEvents]);
+
   // Gunakan initialEvents jika tidak ada filter atau pencarian
   const hasFilter =
     Number(caborParams) !== 1 ||
     Number(statusEventParams) !== 1 ||
     search.trim().length > 0;
 
-  const events = hasFilter ? filteredEvents : initialEvents;
+  const events = hasFilter ? filteredEventsNoPass : initialEvents;
 
   const pastEvents = useMemo(() => {
-    return eventSportData.filter((item) => item.status === 5).slice(0, 4);
-  }, []);
+    if (statusEventParams && statusEventParams !== 1) return null;
+    return filteredEvents.filter((item) => item.status === 5);
+  }, [statusEventParams, caborParams, filteredEvents]);
 
   const handleResetParams = () => {
     setSearchParams((currentParams) => {
@@ -121,6 +129,7 @@ const useEventSectionTwo = () => {
 
     caborParams,
     handleCaborParams,
+    filteredEventsNoPass,
 
     jarakLombaParams,
     handleSetJarakLombaParams,
