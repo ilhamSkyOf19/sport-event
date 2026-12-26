@@ -51,7 +51,7 @@ const ButtonPrimary: FC<Props> = ({
         classTextColor,
         classHeight,
         classWidth,
-        reverseIcon,
+        reverseIcon && "flex-row-reverse",
       )}
     >
       <span className="font-instrument-sans text-sm font-bold uppercase">

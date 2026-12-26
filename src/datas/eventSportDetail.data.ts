@@ -232,6 +232,7 @@ export const eventSportDetailData: EventSportDetail[] = [
     category: 2,
     eventName: "Metro Merdeka 5K Fun Run",
     date: new Date("2027-08-17"),
+    registrationDeadline: new Date("2027-08-10"),
     img: posterMetroMerdeka,
     description:
       "Metro Merdeka 5K Fun Run merupakan kegiatan olahraga lari untuk memeriahkan Hari Kemerdekaan Republik Indonesia. Event ini terbuka bagi masyarakat umum dengan suasana olahraga yang meriah dan penuh kebersamaan.",
@@ -246,7 +247,6 @@ export const eventSportDetailData: EventSportDetail[] = [
         name: "5K Fun Run",
         description: "Kategori lari santai sejauh 5 kilometer.",
         distance: 5,
-        distanceId: 2,
         quota: 1200,
         remainingQuota: 340,
         price: 125000,
@@ -257,7 +257,6 @@ export const eventSportDetailData: EventSportDetail[] = [
         name: "5K Community",
         description: "Kategori lari komunitas sejauh 5 kilometer.",
         distance: 5,
-        distanceId: 2,
         quota: 800,
         remainingQuota: 115,
         price: 125000,
@@ -324,6 +323,7 @@ export const eventSportDetailData: EventSportDetail[] = [
     category: 2,
     eventName: "Metro City Run 2027",
     date: new Date("2027-05-24"),
+    registrationDeadline: new Date("2027-05-17"),
     img: posterMetroCity,
     description:
       "Metro City Run 2027 merupakan event lari yang mengajak masyarakat untuk menerapkan gaya hidup sehat melalui kegiatan olahraga bersama di Kota Metro.",
@@ -338,7 +338,6 @@ export const eventSportDetailData: EventSportDetail[] = [
         name: "5K",
         description: "Kategori lari sejauh 5 kilometer.",
         distance: 5,
-        distanceId: 2,
         quota: 900,
         remainingQuota: 400,
         price: 150000,
@@ -349,7 +348,6 @@ export const eventSportDetailData: EventSportDetail[] = [
         name: "7.5K",
         description: "Kategori lari sejauh 7,5 kilometer.",
         distance: 7.5,
-        distanceId: 3,
         quota: 600,
         remainingQuota: 480,
         price: 175000,
@@ -414,6 +412,7 @@ export const eventSportDetailData: EventSportDetail[] = [
     category: 2,
     eventName: "Metro Night Run 2027",
     date: new Date("2027-09-12"),
+    registrationDeadline: new Date("2027-09-05"),
     img: posterMetroNight,
     description:
       "Metro Night Run 2027 merupakan kegiatan lari malam yang menghadirkan pengalaman olahraga berbeda dengan suasana Kota Metro pada malam hari.",
@@ -428,7 +427,6 @@ export const eventSportDetailData: EventSportDetail[] = [
         name: "10K Night Run",
         description: "Kategori lari malam sejauh 10 kilometer.",
         distance: 10,
-        distanceId: 4,
         quota: 1200,
         remainingQuota: 1200,
         price: 175000,
@@ -478,6 +476,7 @@ export const eventSportDetailData: EventSportDetail[] = [
     category: 2,
     eventName: "Metro Sunrise Run 2027",
     date: new Date("2027-04-11"),
+    registrationDeadline: new Date("2027-04-04"),
     img: posterMetroCity,
     description:
       "Metro Sunrise Run 2027 merupakan kegiatan olahraga pagi yang mengajak masyarakat menikmati suasana pagi sambil menjaga kebugaran tubuh.",
@@ -492,7 +491,6 @@ export const eventSportDetailData: EventSportDetail[] = [
         name: "5K Sunrise Run",
         description: "Kategori lari pagi sejauh 5 kilometer.",
         distance: 5,
-        distanceId: 2,
         quota: 600,
         remainingQuota: 350,
         price: 100000,
@@ -503,7 +501,6 @@ export const eventSportDetailData: EventSportDetail[] = [
         name: "10K Sunrise Run",
         description: "Kategori lari pagi sejauh 10 kilometer.",
         distance: 10,
-        distanceId: 4,
         quota: 400,
         remainingQuota: 275,
         price: 125000,
@@ -568,6 +565,7 @@ export const eventSportDetailData: EventSportDetail[] = [
     category: 2,
     eventName: "Lampung Charity Run 2027",
     date: new Date("2027-06-20"),
+    registrationDeadline: new Date("2027-06-13"),
     img: posterMetroMerdeka,
     description:
       "Lampung Charity Run 2027 merupakan kegiatan lari yang menggabungkan aktivitas olahraga dengan semangat kepedulian sosial dan kebersamaan masyarakat.",
@@ -582,7 +580,6 @@ export const eventSportDetailData: EventSportDetail[] = [
         name: "7.5K Charity Run",
         description: "Kategori lari amal sejauh 7,5 kilometer.",
         distance: 7.5,
-        distanceId: 3,
         quota: 1000,
         remainingQuota: 580,
         price: 85000,
@@ -647,6 +644,7 @@ export const eventSportDetailData: EventSportDetail[] = [
     category: 2,
     eventName: "Metro Independence Run 2026",
     date: new Date("2026-08-17"),
+    registrationDeadline: new Date("2026-08-10"),
     img: posterMetroMerdeka,
     description:
       "Metro Independence Run 2026 merupakan kegiatan lari untuk memperingati Hari Kemerdekaan Republik Indonesia dengan melibatkan masyarakat umum.",
@@ -661,7 +659,6 @@ export const eventSportDetailData: EventSportDetail[] = [
         name: "5K Independence Run",
         description: "Kategori lari 5 kilometer.",
         distance: 5,
-        distanceId: 2,
         quota: 900,
         remainingQuota: 0,
         price: 100000,
@@ -672,7 +669,6 @@ export const eventSportDetailData: EventSportDetail[] = [
         name: "7.5K Independence Run",
         description: "Kategori lari 7,5 kilometer.",
         distance: 7.5,
-        distanceId: 3,
         quota: 600,
         remainingQuota: 0,
         price: 125000,
@@ -716,6 +712,7 @@ export const eventSportDetailData: EventSportDetail[] = [
     category: 2,
     eventName: "Metro Color Run 2026",
     date: new Date("2026-06-21"),
+    registrationDeadline: new Date("2026-06-14"),
     img: posterMetroCity,
     description:
       "Metro Color Run 2026 merupakan kegiatan lari rekreatif yang menghadirkan pengalaman berolahraga dengan suasana penuh warna dan hiburan.",
@@ -730,7 +727,6 @@ export const eventSportDetailData: EventSportDetail[] = [
         name: "5K Color Run",
         description: "Kategori lari rekreatif sejauh 5 kilometer.",
         distance: 5,
-        distanceId: 2,
         quota: 1000,
         remainingQuota: 0,
         price: 90000,
@@ -780,6 +776,7 @@ export const eventSportDetailData: EventSportDetail[] = [
     category: 2,
     eventName: "Lampung Trail Run 2026",
     date: new Date("2026-07-12"),
+    registrationDeadline: new Date("2026-07-05"),
     img: posterMetroNight,
     description:
       "Lampung Trail Run 2026 merupakan kegiatan lari lintas alam yang memberikan pengalaman berlari melalui jalur dengan karakteristik medan alam.",
@@ -794,7 +791,6 @@ export const eventSportDetailData: EventSportDetail[] = [
         name: "10K Trail Run",
         description: "Kategori lari lintas alam sejauh 10 kilometer.",
         distance: 10,
-        distanceId: 4,
         quota: 450,
         remainingQuota: 0,
         price: 175000,
@@ -849,6 +845,7 @@ export const eventSportDetailData: EventSportDetail[] = [
     category: 3,
     eventName: "Lampung Cycling Day 2027",
     date: new Date("2027-03-21"),
+    registrationDeadline: new Date("2027-03-14"),
     img: posterMetroCity,
     description:
       "Lampung Cycling Day 2027 merupakan kegiatan bersepeda bersama yang mendorong gaya hidup sehat dan penggunaan sepeda sebagai aktivitas olahraga masyarakat.",
@@ -937,6 +934,7 @@ export const eventSportDetailData: EventSportDetail[] = [
     category: 3,
     eventName: "Metro Gran Fondo 2027",
     date: new Date("2027-04-18"),
+    registrationDeadline: new Date("2027-04-11"),
     img: posterMetroMerdeka,
     description:
       "Metro Gran Fondo 2027 merupakan kegiatan bersepeda jarak jauh yang ditujukan bagi penggemar olahraga sepeda dengan beberapa pilihan tantangan jarak.",
@@ -1025,6 +1023,7 @@ export const eventSportDetailData: EventSportDetail[] = [
     category: 3,
     eventName: "Lampung Bike Festival 2026",
     date: new Date("2026-08-09"),
+    registrationDeadline: new Date("2026-08-02"),
     img: posterMetroCity,
     description:
       "Lampung Bike Festival 2026 merupakan festival sepeda yang menghadirkan kegiatan bersepeda bersama dan aktivitas komunitas sepeda.",
@@ -1102,6 +1101,7 @@ export const eventSportDetailData: EventSportDetail[] = [
     category: 4,
     eventName: "Metro Futsal Cup 2027",
     date: new Date("2027-02-07"),
+    registrationDeadline: new Date("2027-01-31"),
     img: posterMetroMerdeka,
     description:
       "Metro Futsal Cup 2027 merupakan turnamen futsal antartim yang menjadi wadah kompetisi dan pengembangan bakat olahraga futsal di Kota Metro.",
@@ -1158,6 +1158,7 @@ export const eventSportDetailData: EventSportDetail[] = [
     category: 4,
     eventName: "Metro Football Championship 2027",
     date: new Date("2027-04-25"),
+    registrationDeadline: new Date("2027-04-18"),
     img: posterMetroCity,
     description:
       "Metro Football Championship 2027 merupakan kompetisi sepak bola yang mempertemukan tim-tim terbaik untuk berkompetisi secara sportif.",
@@ -1239,6 +1240,7 @@ export const eventSportDetailData: EventSportDetail[] = [
     category: 4,
     eventName: "Metro Futsal Championship 2026",
     date: new Date("2026-11-15"),
+    registrationDeadline: new Date("2026-11-08"),
     img: posterMetroNight,
     description:
       "Metro Futsal Championship 2026 merupakan turnamen futsal yang diselenggarakan untuk mempertemukan tim futsal dalam kompetisi olahraga.",
@@ -1299,6 +1301,7 @@ export const eventSportDetailData: EventSportDetail[] = [
     category: 5,
     eventName: "Metro Badminton Open 2027",
     date: new Date("2027-02-28"),
+    registrationDeadline: new Date("2027-02-21"),
     img: posterMetroNight,
     description:
       "Metro Badminton Open 2027 merupakan turnamen bulu tangkis yang terbuka bagi atlet dan komunitas untuk berkompetisi dalam beberapa nomor pertandingan.",
@@ -1400,6 +1403,7 @@ export const eventSportDetailData: EventSportDetail[] = [
     category: 5,
     eventName: "Lampung Badminton Cup 2027",
     date: new Date("2027-05-16"),
+    registrationDeadline: new Date("2027-05-09"),
     img: posterMetroCity,
     description:
       "Lampung Badminton Cup 2027 merupakan kompetisi bulu tangkis yang mempertemukan peserta dari berbagai daerah di Lampung.",
@@ -1501,6 +1505,7 @@ export const eventSportDetailData: EventSportDetail[] = [
     category: 5,
     eventName: "Metro Badminton Open 2026",
     date: new Date("2026-09-20"),
+    registrationDeadline: new Date("2026-09-13"),
     img: posterMetroNight,
     description:
       "Metro Badminton Open 2026 merupakan turnamen bulu tangkis yang diselenggarakan di Kota Metro untuk mengembangkan kompetisi dan minat masyarakat terhadap olahraga bulu tangkis.",
@@ -1591,6 +1596,7 @@ export const eventSportDetailData: EventSportDetail[] = [
     category: 6,
     eventName: "Metro Volleyball Cup 2027",
     date: new Date("2027-03-14"),
+    registrationDeadline: new Date("2027-03-07"),
     img: posterMetroCity,
     description:
       "Metro Volleyball Cup 2027 merupakan kompetisi bola voli yang mempertemukan tim-tim peserta dalam pertandingan yang menjunjung tinggi sportivitas.",
@@ -1672,6 +1678,7 @@ export const eventSportDetailData: EventSportDetail[] = [
     category: 6,
     eventName: "Lampung Volleyball League 2027",
     date: new Date("2027-05-30"),
+    registrationDeadline: new Date("2027-05-23"),
     img: posterMetroMerdeka,
     description:
       "Lampung Volleyball League 2027 merupakan kompetisi bola voli antartim yang melibatkan peserta dari berbagai wilayah di Provinsi Lampung.",
@@ -1753,6 +1760,7 @@ export const eventSportDetailData: EventSportDetail[] = [
     category: 6,
     eventName: "Metro Volleyball Championship 2026",
     date: new Date("2026-10-04"),
+    registrationDeadline: new Date("2026-09-27"),
     img: posterMetroNight,
     description:
       "Metro Volleyball Championship 2026 merupakan kompetisi bola voli yang diselenggarakan untuk mengembangkan prestasi dan partisipasi masyarakat dalam olahraga bola voli.",

@@ -1,9 +1,9 @@
 import { useParams } from "react-router-dom";
-import type { EventSportDetail } from "../../../models/eventSportDetail.model";
+import type { EventSportDetail } from "../../models/eventSportDetail.model";
 import { useMemo } from "react";
-import { eventSportDetailData } from "../../../datas/eventSportDetail.data";
+import { eventSportDetailData } from "../../datas/eventSportDetail.data";
 
-const useEventDetailSectionOne = () => {
+const useEventDetailView = () => {
   // get params
   const { id } = useParams<{ id: string | undefined }>();
 
@@ -18,4 +18,4 @@ const useEventDetailSectionOne = () => {
   return { eventDetail };
 };
 
-export default useEventDetailSectionOne;
+export default useEventDetailView;

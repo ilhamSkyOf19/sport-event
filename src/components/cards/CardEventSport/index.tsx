@@ -28,7 +28,7 @@ interface CardEventSportProps {
 const CardEventSport = ({ event }: CardEventSportProps) => {
   return (
     <Link
-      to={`/event/${event.id}`}
+      to={`/event/${event.id}#race-category`}
       className={cn(
         "border-outline hover:border-primary bg-surface col-span-1 flex flex-col items-start justify-between overflow-hidden rounded-md border transition-all duration-200 ease-in-out",
         event.status === 5 && "grayscale",

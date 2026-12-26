@@ -4,6 +4,7 @@ export interface EventSportDetail {
 
   eventName: string;
   date: Date;
+  registrationDeadline: Date;
   img: string;
 
   // Informasi tambahan event
@@ -37,9 +38,6 @@ export interface EventRaceCategory {
   id: string;
   name: string;
   description: string;
-
-  // Relasi ke distance pada parent EventSport
-  distanceId?: number;
 
   // Jarak aktual dalam kilometer
   distance?: number;
