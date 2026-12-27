@@ -63,7 +63,7 @@ export interface EventRaceKit {
   id: string;
   name: string;
   description: string;
-  image?: EventSportDetailImage;
+  image?: EventSportDetailImage[];
   sizes?: string[];
   note?: string;
 }

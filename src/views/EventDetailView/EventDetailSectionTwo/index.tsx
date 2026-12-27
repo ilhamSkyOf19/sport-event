@@ -8,6 +8,7 @@ import ButtonPrimary from "../../../components/ui/buttons/ButtonPrimary";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { cn } from "../../../utils/cn";
 import { formatCurrency, formatDateIndonesia } from "../../../utils/format";
+import Fasilitas from "./Fasilitas";
 
 type Props = {
   eventDetail: EventSportDetail;
@@ -49,6 +50,11 @@ const EventDetailSectionTwo: FC<Props> = ({ eventDetail }) => {
             raceCategori={eventDetail.raceCategories}
             raceChoose={raceChoose}
             handleSetRaceChoose={handleSetRaceChoose}
+          />
+
+          <Fasilitas
+            raceKits={eventDetail.raceKits}
+            benefits={eventDetail.facilities}
           />
         </div>
         {/* sticky */}

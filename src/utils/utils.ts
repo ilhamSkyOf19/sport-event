@@ -1,3 +1,15 @@
+import {
+  Camera,
+  CircleDot,
+  CircleHelp,
+  ClipboardCheck,
+  Droplets,
+  HeartPulse,
+  MapPin,
+  ShieldCheck,
+  Wrench,
+  type LucideIcon,
+} from "lucide-react";
 import { cabor, statusEvent } from "./constant";
 
 export const getCaborLabel = (id: number): string => {
@@ -42,4 +54,48 @@ export const getStyleStatusEvent = (status: number): StatusStyle => {
       text: "text-gray-700",
     }
   );
+};
+
+export const getIcon = (value: string): { Icon: LucideIcon } => {
+  let Icon;
+
+  switch (value) {
+    case "droplets":
+      Icon = Droplets;
+      break;
+
+    case "heart-pulse":
+      Icon = HeartPulse;
+      break;
+
+    case "shield-check":
+      Icon = ShieldCheck;
+      break;
+
+    case "camera":
+      Icon = Camera;
+      break;
+
+    case "wrench":
+      Icon = Wrench;
+      break;
+
+    case "map-pin":
+      Icon = MapPin;
+      break;
+
+    case "clipboard-check":
+      Icon = ClipboardCheck;
+      break;
+
+    case "circle-dot":
+      Icon = CircleDot;
+      break;
+
+    default:
+      Icon = CircleHelp;
+      break;
+  }
+
+  return { Icon };
 };

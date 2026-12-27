@@ -11,6 +11,31 @@ import posterMetroMerdeka from "../assets/poster/Metro Merdeka 5K Fun Run.webp";
 import posterMetroCity from "../assets/poster/Metro City Run 2027.webp";
 import posterMetroNight from "../assets/poster/Metro Night Run 2027.webp";
 
+// jersey
+import jersey10KNightRunDepan from "../assets/images/jersey/Jersey_10K_Night_Run_Depan.webp";
+import jersey10KNightRunBelakang from "../assets/images/jersey/Jersey_10K_Night_Run_Belakang.webp";
+
+import jerseyLampungCyclingDay2027Depan from "../assets/images/jersey/Lampung Cycling Day 2027 Depan.webp";
+import jerseyLampungCyclingDay2027Belakang from "../assets/images/jersey/Lampung Cycling Day 2027 Belakang.webp";
+import jerseyMetroFutsalCup2027Depan from "../assets/images/jersey/Metro Futsal Cup 2027 Depan.webp";
+import jerseyMetroFutsalCup2027Belakang from "../assets/images/jersey/Metro Futsal Cup 2027 Belakang.webp";
+import jerseyMetroBadmintonOpen2027Depan from "../assets/images/jersey/Metro Badminton Open 2027 Depan.webp";
+import jerseyMetroBadmintonOpen2027Belakang from "../assets/images/jersey/Metro Badminton Open 2027 Belakang.webp";
+import jerseyMetroVolleyballCup2027Depan from "../assets/images/jersey/Metro Volleyball Cup 2027 Depan.webp";
+import jerseyMetroVolleyballCup2027Belakang from "../assets/images/jersey/Metro Volleyball Cup 2027 Belakang.webp";
+
+// medali
+import medali10KNightRun from "../assets/images/medali/Medali 10K Night Run.webp";
+import medaliLampungCyclingDay2027 from "../assets/images/medali/Medali Lampung Cycling Day 2027.webp";
+import medaliMetroFutsalCup2027 from "../assets/images/medali/Medali Metro Futsal Cup 2027.webp";
+import medaliMetroBadmintonOpen2027 from "../assets/images/medali/Medali Metro Badminton Open 2027.webp";
+import medaliMetroVolleyballOpen2027 from "../assets/images/medali/Medali Metro Volleyball Cup 2027.webp";
+
+// trofi
+import trofiMetroFutsalCup2027 from "../assets/images/trofi/Trofi Metro Futsal Cup 2027.webp";
+import trofiBadmintonMetro2027 from "../assets/images/trofi/Trofi Badminton Metro 2027.webp";
+import trofiVolleyballMetro2027 from "../assets/images/trofi/Trofi Metro Volleyball Cup 2027.webp";
+
 // ==========================================
 // HELPER
 // ==========================================
@@ -39,12 +64,29 @@ const createRunningKits = (): EventRaceKit[] => [
     description: "Jersey resmi event dengan bahan ringan dan nyaman digunakan.",
     sizes: ["S", "M", "L", "XL", "XXL"],
     note: "Ukuran jersey dipilih saat pendaftaran.",
+    image: [
+      {
+        alt: "jersey bagian depan",
+        src: jersey10KNightRunDepan,
+      },
+      {
+        alt: "jersey bagian belakang",
+        src: jersey10KNightRunBelakang,
+      },
+    ],
   },
   {
     id: "medal",
     name: "Finisher Medal",
     description:
       "Medali khusus bagi peserta yang berhasil menyelesaikan lomba.",
+    note: "Eksklusif Finisher Sebelum COT.",
+    image: [
+      {
+        alt: "medali 10k night run",
+        src: medali10KNightRun,
+      },
+    ],
   },
   {
     id: "bib",
@@ -59,11 +101,28 @@ const createCyclingKits = (): EventRaceKit[] => [
     name: "Cycling Jersey",
     description: "Jersey resmi peserta dengan bahan breathable.",
     sizes: ["S", "M", "L", "XL", "XXL"],
+    image: [
+      {
+        alt: "jersey bagian depan",
+        src: jerseyLampungCyclingDay2027Depan,
+      },
+      {
+        alt: "jersey bagian belakang",
+        src: jerseyLampungCyclingDay2027Belakang,
+      },
+    ],
   },
   {
     id: "medal",
     name: "Finisher Medal",
     description: "Medali apresiasi untuk peserta yang menyelesaikan rute.",
+    note: "Eksklusif untuk peserta yang berhasil menyelesaikan rute.",
+    image: [
+      {
+        alt: "medali lampung cycling day 2027",
+        src: medaliLampungCyclingDay2027,
+      },
+    ],
   },
   {
     id: "race-number",
@@ -78,11 +137,32 @@ const createTeamKits = (): EventRaceKit[] => [
     name: "Official Team Jersey",
     description: "Jersey resmi untuk seluruh anggota tim.",
     sizes: ["S", "M", "L", "XL", "XXL"],
+    image: [
+      {
+        alt: "jersey bagian depan",
+        src: jerseyMetroFutsalCup2027Depan,
+      },
+      {
+        alt: "jersey bagian belakang",
+        src: jerseyMetroFutsalCup2027Belakang,
+      },
+    ],
   },
   {
-    id: "id-card",
-    name: "Player ID Card",
-    description: "Kartu identitas pemain dan ofisial tim.",
+    id: "medal",
+    name: "Trophy & Winner Medal",
+    description: "Piala dan medali untuk pemenang lomba futsal.",
+    note: "Eksklusif untuk tim pemenang turnamen.",
+    image: [
+      {
+        alt: "medali metro futsal cup 2027",
+        src: medaliMetroFutsalCup2027,
+      },
+      {
+        alt: "trofi metro futsal cup 2027",
+        src: trofiMetroFutsalCup2027,
+      },
+    ],
   },
   {
     id: "certificate",
@@ -97,6 +177,16 @@ const createBadmintonKits = (): EventRaceKit[] => [
     name: "Official Event Jersey",
     description: "Jersey resmi peserta turnamen.",
     sizes: ["S", "M", "L", "XL", "XXL"],
+    image: [
+      {
+        alt: "jersey bagian depan",
+        src: jerseyMetroBadmintonOpen2027Depan,
+      },
+      {
+        alt: "jersey bagian belakang",
+        src: jerseyMetroBadmintonOpen2027Belakang,
+      },
+    ],
   },
   {
     id: "id-card",
@@ -104,9 +194,65 @@ const createBadmintonKits = (): EventRaceKit[] => [
     description: "Identitas resmi pemain selama turnamen.",
   },
   {
+    id: "medal",
+    name: "Trophy & Winner Medal",
+    description: "Piala dan medali untuk pemenang turnamen badminton.",
+    note: "Eksklusif untuk pemain pemenang turnamen.",
+    image: [
+      {
+        alt: "medali metro badminton cup 2027",
+        src: medaliMetroBadmintonOpen2027,
+      },
+      {
+        alt: "trofi metro badminton cup 2027",
+        src: trofiBadmintonMetro2027,
+      },
+    ],
+  },
+  {
     id: "certificate",
     name: "Certificate",
     description: "Sertifikat keikutsertaan turnamen.",
+  },
+];
+
+const createVolleyballKits = (): EventRaceKit[] => [
+  {
+    id: "jersey",
+    name: "Official Team Jersey",
+    description: "Jersey resmi untuk seluruh anggota tim.",
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    image: [
+      {
+        alt: "jersey bagian depan",
+        src: jerseyMetroVolleyballCup2027Depan,
+      },
+      {
+        alt: "jersey bagian belakang",
+        src: jerseyMetroVolleyballCup2027Belakang,
+      },
+    ],
+  },
+  {
+    id: "medal",
+    name: "Trophy & Winner Medal",
+    description: "Piala dan medali untuk pemenang lomba voli.",
+    note: "Eksklusif untuk tim pemenang turnamen.",
+    image: [
+      {
+        alt: "medali metro volleyball cup 2027",
+        src: medaliMetroVolleyballOpen2027,
+      },
+      {
+        alt: "trofi metro volleyball cup 2027",
+        src: trofiVolleyballMetro2027,
+      },
+    ],
+  },
+  {
+    id: "certificate",
+    name: "Certificate",
+    description: "Sertifikat keikutsertaan untuk peserta.",
   },
 ];
 
@@ -1627,7 +1773,7 @@ export const eventSportDetailData: EventSportDetail[] = [
         status: 2,
       },
     ]),
-    raceKits: createTeamKits(),
+    raceKits: createVolleyballKits(),
     facilities: createTeamFacilities(),
     timeline: createTimeline("14 Maret 2027", [
       {
@@ -1709,7 +1855,7 @@ export const eventSportDetailData: EventSportDetail[] = [
         status: 3,
       },
     ]),
-    raceKits: createTeamKits(),
+    raceKits: createVolleyballKits(),
     facilities: createTeamFacilities(),
     timeline: createTimeline("30 Mei 2027", [
       {
@@ -1791,7 +1937,7 @@ export const eventSportDetailData: EventSportDetail[] = [
         status: 5,
       },
     ]),
-    raceKits: createTeamKits(),
+    raceKits: createVolleyballKits(),
     facilities: createTeamFacilities(),
     timeline: createTimeline("4 Oktober 2026", [
       {

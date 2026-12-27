@@ -1,4 +1,6 @@
 import ButtonPrimary from "../../components/ui/buttons/ButtonPrimary";
+import useRemoveHashOnScroll from "../../hooks/useRemoveHashOnScroll";
+import useScrollToHash from "../../hooks/useScrollToHash.hook";
 import { formatCurrency } from "../../utils/format";
 import EventDetailSectionOne from "./EventDetailSectionOne";
 import EventDetailSectionTwo from "./EventDetailSectionTwo";
@@ -6,6 +8,9 @@ import useEventDetailView from "./useEventDetailView";
 
 const EventDetailView = () => {
   const { eventDetail } = useEventDetailView();
+
+  useScrollToHash();
+  useRemoveHashOnScroll();
 
   return (
     <div className="relative flex w-full flex-col">
