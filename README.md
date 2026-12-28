@@ -1,73 +1,78 @@
-# React + TypeScript + Vite
+# Sport Event
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Sport Event adalah aplikasi web untuk menampilkan dan menjelajahi informasi berbagai kegiatan olahraga. Aplikasi ini menyediakan katalog event dengan informasi jadwal, lokasi, kategori olahraga, jarak (untuk event lari), biaya pendaftaran, tenggat pendaftaran, dan detail masing-masing event.
 
-Currently, two official plugins are available:
+Proyek ini dikembangkan menggunakan React dan TypeScript dengan Vite sebagai development dan build tool.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Fitur
 
-## React Compiler
+- **Beranda:** menampilkan informasi dan sorotan event olahraga.
+- **Daftar event:** melihat kumpulan event olahraga yang tersedia.
+- **Detail event:** melihat informasi lengkap event, termasuk tanggal, lokasi, biaya, dan batas pendaftaran.
+- **Kategori olahraga:** menelusuri event berdasarkan cabang olahraga seperti running, cycling, football, badminton, dan volleyball.
+- **Pencarian dan filter:** membantu menemukan event berdasarkan kata kunci maupun kriteria yang tersedia.
+- **Informasi status event:** menampilkan status event pada daftar dan detail.
+- **Navigasi responsif:** berpindah antarhalaman melalui navigasi aplikasi.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Teknologi
 
-## Expanding the ESLint configuration
+| Teknologi          | Penggunaan                        |
+| ------------------ | --------------------------------- |
+| React 19           | Library antarmuka pengguna        |
+| TypeScript         | Pengembangan dengan tipe data     |
+| Vite               | Development server dan build tool |
+| Tailwind CSS 4     | Styling antarmuka                 |
+| DaisyUI            | Komponen berbasis Tailwind CSS    |
+| React Router DOM 7 | Routing aplikasi                  |
+| TanStack Query     | Pengelolaan dan caching data      |
+| Zustand            | State management                  |
+| Axios              | HTTP client                       |
+| React Hook Form    | Pengelolaan form                  |
+| Zod                | Validasi data                     |
+| date-fns           | Pengolahan tanggal                |
+| Lucide React       | Ikon antarmuka                    |
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Struktur Proyek
 
-```js
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+```text
+src/
+├── assets/       # Aset gambar dan poster event
+├── components/   # Komponen UI yang dapat digunakan kembali
+├── datas/        # Data event olahraga
+├── hooks/        # Custom React hooks
+├── layouts/      # Layout halaman, navbar, dan footer
+├── models/       # Definisi tipe dan model data
+├── pages/        # Komponen halaman berdasarkan route
+├── routes/       # Konfigurasi routing
+├── stores/       # State management
+├── utils/        # Fungsi utilitas
+└── views/        # Susunan section pada setiap halaman
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Halaman
 
-```js
-// eslint.config.js
-import reactX from "eslint-plugin-react-x";
-import reactDom from "eslint-plugin-react-dom";
+| Route        | Deskripsi                   |
+| ------------ | --------------------------- |
+| `/`          | Beranda                     |
+| `/event`     | Daftar event olahraga       |
+| `/event/:id` | Detail event berdasarkan ID |
 
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs["recommended-typescript"],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
-```
+## Kategori Event
+
+Aplikasi saat ini menampilkan contoh data event dari beberapa cabang olahraga:
+
+- Running
+- Cycling
+- Football
+- Badminton
+- Volleyball
+
+Data event yang tersedia pada repository merupakan data contoh yang didefinisikan secara lokal.
+
+## Lisensi
+
+Repository ini dikembangkan sebagai proyek personal/portofolio. Penggunaan, penyalinan, atau distribusi kode mengikuti ketentuan pemilik repository.
+
+## Disclaimer
+
+Proyek ini masih dalam tahap pengembangan. Informasi dan fitur yang tersedia pada README ini maupun di dalam aplikasi mengikuti kondisi dan implementasi saat ini. Konten, informasi, serta dokumentasi akan diperbarui secara berkala seiring dengan adanya perubahan, pembaruan fitur, atau pengembangan lebih lanjut.
