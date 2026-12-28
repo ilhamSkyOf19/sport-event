@@ -9,6 +9,9 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { cn } from "../../../utils/cn";
 import { formatCurrency, formatDateIndonesia } from "../../../utils/format";
 import Fasilitas from "./Fasilitas";
+import RaceRoute from "./RaceRoute";
+import Timeline from "./Timeline";
+import DaftarPeserta from "./DaftarPeserta";
 
 type Props = {
   eventDetail: EventSportDetail;
@@ -56,11 +59,24 @@ const EventDetailSectionTwo: FC<Props> = ({ eventDetail }) => {
             raceKits={eventDetail.raceKits}
             benefits={eventDetail.facilities}
           />
+
+          {eventDetail.route && <RaceRoute route={eventDetail.route} />}
+
+          <Timeline timeline={eventDetail.timeline} />
+
+          <DaftarPeserta
+            participants={eventDetail.participants}
+            registeredCount={eventDetail.registeredCount}
+            categories={eventDetail.raceCategories.map((item) => ({
+              label: item.name,
+              value: item.id,
+            }))}
+          />
         </div>
         {/* sticky */}
         <div
           className={cn(
-            "p-space-sm gap-space-sm top-26 hidden h-110 flex-1 flex-col rounded-md border-2 lg:sticky lg:flex",
+            "p-space-sm gap-space-sm top-26 h-110 w-full flex-1 flex-col rounded-md border-2 lg:sticky lg:flex",
             raceChoose
               ? "items-start justify-start"
               : "items-center justify-center",

@@ -76,7 +76,7 @@ export interface EventFacility {
 }
 
 export interface EventRoute {
-  image?: string;
+  image?: string[];
   startPoint: string;
   finishPoint: string;
   description: string;
@@ -86,8 +86,8 @@ export interface EventRoute {
 
 export interface EventTimeline {
   id: string;
-  date: string;
-  time: string;
+  date: Date[];
+  time: string[];
   title: string;
   description: string;
 }

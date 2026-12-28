@@ -3,7 +3,6 @@ import type {
   EventRaceCategory,
   EventRaceKit,
   EventFacility,
-  EventTimeline,
   EventParticipant,
 } from "../models/eventSportDetail.model";
 
@@ -36,6 +35,9 @@ import trofiMetroFutsalCup2027 from "../assets/images/trofi/Trofi Metro Futsal C
 import trofiBadmintonMetro2027 from "../assets/images/trofi/Trofi Badminton Metro 2027.webp";
 import trofiVolleyballMetro2027 from "../assets/images/trofi/Trofi Metro Volleyball Cup 2027.webp";
 
+// route
+import routeMetroNightRun10k from "../assets/images/route/route metro night run 10k.webp";
+
 // ==========================================
 // HELPER
 // ==========================================
@@ -47,15 +49,6 @@ const createCategories = (
 const createParticipants = (
   participants: EventParticipant[],
 ): EventParticipant[] => participants;
-
-const createTimeline = (
-  date: string,
-  items: Omit<EventTimeline, "date">[],
-): EventTimeline[] =>
-  items.map((item) => ({
-    ...item,
-    date,
-  }));
 
 const createRunningKits = (): EventRaceKit[] => [
   {
@@ -419,33 +412,45 @@ export const eventSportDetailData: EventSportDetail[] = [
       distances: [5],
       elevation: "Relatif datar",
     },
-    timeline: createTimeline("17 Agustus 2027", [
+    timeline: [
       {
+        id: "online-registration",
+        date: [new Date("2027-06-10"), new Date("2027-08-10")],
+        time: [],
+        title: "Batas Akhir Registrasi Online",
+        description:
+          "Batas akhir pendaftaran peserta Metro Merdeka 5K Fun Run secara online.",
+      },
+      {
+        date: [new Date(2027, 7, 17)],
         id: "check-in",
-        time: "05:00 WIB",
+        time: ["05:00 WIB"],
         title: "Participant Check-in",
         description:
           "Peserta melakukan registrasi ulang dan pengambilan perlengkapan.",
       },
       {
+        date: [new Date(2027, 7, 17)],
         id: "warm-up",
-        time: "05:45 WIB",
+        time: ["05:45 WIB"],
         title: "Warm Up",
         description: "Pemanasan bersama sebelum perlombaan dimulai.",
       },
       {
+        date: [new Date(2027, 7, 17)],
         id: "start",
-        time: "06:00 WIB",
+        time: ["06:00 WIB"],
         title: "Race Start",
         description: "Pelepasan seluruh peserta kategori 5K.",
       },
       {
+        date: [new Date(2027, 7, 17)],
         id: "finish",
-        time: "08:00 WIB",
+        time: ["08:00 WIB"],
         title: "Finish & Awarding",
         description: "Penyelesaian lomba dan penyerahan medali.",
       },
-    ]),
+    ],
     participants: createParticipants([
       {
         id: "p-001",
@@ -509,32 +514,56 @@ export const eventSportDetailData: EventSportDetail[] = [
       distances: [5, 7.5],
       elevation: "Relatif datar",
     },
-    timeline: createTimeline("24 Mei 2027", [
+    timeline: [
       {
-        id: "check-in",
-        time: "05:00 WIB",
-        title: "Check-in",
-        description: "Registrasi ulang peserta.",
+        id: "registration",
+        date: [new Date("2027-03-17"), new Date("2027-05-17")],
+        time: [],
+        title: "Registrasi Peserta Online",
+        description:
+          "Pendaftaran peserta kategori 5K dan 10K melalui platform Metro Sport Event.",
+      },
+      {
+        id: "race-pack",
+        date: [new Date(2027, 4, 22), new Date(2027, 4, 23)],
+        time: ["10:00 - 20:00 WIB"],
+        title: "Pengambilan Race Pack",
+        description:
+          "Pengambilan jersey resmi, nomor BIB, dan chip timing di Gedung Sesat Agung Kota Metro.",
       },
       {
         id: "opening",
-        time: "05:45 WIB",
-        title: "Opening Ceremony",
-        description: "Pembukaan kegiatan dan pengarahan peserta.",
+        date: [new Date(2027, 4, 24)],
+        time: ["05:15 WIB"],
+        title: "Pembukaan Acara & Pemanasan",
+        description:
+          "Sambutan resmi Dispora Kota Metro dan sesi pemanasan bersama di Lapangan Samber.",
       },
       {
         id: "start",
-        time: "06:00 WIB",
-        title: "Race Start",
-        description: "Pelepasan peserta kategori 5K dan 7,5K.",
+        date: [new Date(2027, 4, 24)],
+        time: ["05:45 WIB"],
+        title: "Start Lomba (Flag Off)",
+        description:
+          "Pelepasan kategori 10K Competitive pukul 05.45 WIB diikuti kategori 5K Fun Run pukul 06.00 WIB.",
       },
       {
         id: "finish",
-        time: "08:30 WIB",
-        title: "Finish & Awarding",
-        description: "Penutupan perlombaan dan pemberian penghargaan.",
+        date: [new Date(2027, 4, 24)],
+        time: ["07:30 WIB"],
+        title: "Finish Line & Pengalungan Medali",
+        description:
+          "Seluruh finisher menerima medali resmi dan akses refreshment zone.",
       },
-    ]),
+      {
+        id: "awarding",
+        date: [new Date(2027, 4, 24)],
+        time: ["08:30 WIB"],
+        title: "Penyerahan Hadiah Podium",
+        description:
+          "Pengumuman juara kategori 10K Putra/Putri dan pembagian doorprize.",
+      },
+    ],
     participants: createParticipants([
       {
         id: "p-003",
@@ -582,38 +611,51 @@ export const eventSportDetailData: EventSportDetail[] = [
     raceKits: createRunningKits(),
     facilities: createRunningFacilities(),
     route: {
-      startPoint: "Jl. Jend. Sudirman",
-      finishPoint: "Jl. Jend. Sudirman",
+      startPoint: "Taman Merdeka Metro",
+      finishPoint: "Taman Merdeka Metro",
       description: "Rute malam melewati kawasan perkotaan Kota Metro.",
       distances: [10],
       elevation: "Relatif datar",
+      image: [routeMetroNightRun10k],
     },
-    timeline: createTimeline("12 September 2027", [
+    timeline: [
       {
+        id: "online-registration",
+        date: [new Date("2027-07-05"), new Date("2027-09-05")],
+        time: [],
+        title: "Batas Akhir Registrasi Online",
+        description:
+          "Batas akhir pendaftaran peserta Metro Night Run 2027 secara online.",
+      },
+      {
+        date: [new Date(2027, 8, 12)],
         id: "check-in",
-        time: "17:30 WIB",
+        time: ["17:30 WIB"],
         title: "Participant Check-in",
         description: "Pemeriksaan peserta dan pengambilan perlengkapan.",
       },
       {
+        date: [new Date(2027, 8, 12)],
         id: "opening",
-        time: "18:30 WIB",
+        time: ["18:30 WIB"],
         title: "Opening",
         description: "Pembukaan dan pengarahan teknis.",
       },
       {
+        date: [new Date(2027, 8, 12)],
         id: "start",
-        time: "19:00 WIB",
+        time: ["19:00 WIB"],
         title: "Night Run Start",
         description: "Pelepasan peserta.",
       },
       {
+        date: [new Date(2027, 8, 12)],
         id: "finish",
-        time: "21:00 WIB",
+        time: ["21:00 WIB"],
         title: "Finish & Closing",
         description: "Penyelesaian kegiatan.",
       },
-    ]),
+    ],
     participants: [],
   },
 
@@ -662,32 +704,44 @@ export const eventSportDetailData: EventSportDetail[] = [
       distances: [5, 10],
       elevation: "Relatif datar",
     },
-    timeline: createTimeline("11 April 2027", [
+    timeline: [
       {
+        id: "online-registration",
+        date: [new Date("2027-02-04"), new Date("2027-04-04")],
+        time: [],
+        title: "Batas Akhir Registrasi Online",
+        description:
+          "Batas akhir pendaftaran peserta Metro Sunrise Run 2027 secara online.",
+      },
+      {
+        date: [new Date(2027, 3, 11)],
         id: "check-in",
-        time: "04:30 WIB",
+        time: ["04:30 WIB"],
         title: "Check-in",
         description: "Registrasi ulang peserta.",
       },
       {
+        date: [new Date(2027, 3, 11)],
         id: "warm-up",
-        time: "05:15 WIB",
+        time: ["05:15 WIB"],
         title: "Warm Up",
         description: "Pemanasan bersama.",
       },
       {
+        date: [new Date(2027, 3, 11)],
         id: "start",
-        time: "05:30 WIB",
+        time: ["05:30 WIB"],
         title: "Race Start",
         description: "Pelepasan peserta 5K dan 10K.",
       },
       {
+        date: [new Date(2027, 3, 11)],
         id: "finish",
-        time: "07:30 WIB",
+        time: ["07:30 WIB"],
         title: "Finish",
         description: "Penyelesaian kegiatan.",
       },
-    ]),
+    ],
     participants: createParticipants([
       {
         id: "p-005",
@@ -741,32 +795,44 @@ export const eventSportDetailData: EventSportDetail[] = [
       distances: [7.5],
       elevation: "Relatif datar",
     },
-    timeline: createTimeline("20 Juni 2027", [
+    timeline: [
       {
+        id: "online-registration",
+        date: [new Date("2027-04-13"), new Date("2027-06-13")],
+        time: [],
+        title: "Batas Akhir Registrasi Online",
+        description:
+          "Batas akhir pendaftaran peserta Lampung Charity Run 2027 secara online.",
+      },
+      {
+        date: [new Date(2027, 5, 20)],
         id: "check-in",
-        time: "05:00 WIB",
+        time: ["05:00 WIB"],
         title: "Check-in",
         description: "Registrasi ulang peserta.",
       },
       {
+        date: [new Date(2027, 5, 20)],
         id: "opening",
-        time: "05:45 WIB",
+        time: ["05:45 WIB"],
         title: "Opening",
         description: "Pembukaan dan penyampaian tujuan kegiatan.",
       },
       {
+        date: [new Date(2027, 5, 20)],
         id: "start",
-        time: "06:00 WIB",
+        time: ["06:00 WIB"],
         title: "Charity Run Start",
         description: "Pelepasan peserta.",
       },
       {
+        date: [new Date(2027, 5, 20)],
         id: "finish",
-        time: "08:00 WIB",
+        time: ["08:00 WIB"],
         title: "Finish & Charity Session",
         description: "Penyelesaian kegiatan dan sesi sosial.",
       },
-    ]),
+    ],
     participants: createParticipants([
       {
         id: "p-007",
@@ -830,26 +896,37 @@ export const eventSportDetailData: EventSportDetail[] = [
       distances: [5, 7.5],
       elevation: "Relatif datar",
     },
-    timeline: createTimeline("17 Agustus 2026", [
+    timeline: [
       {
+        id: "online-registration",
+        date: [new Date("2026-06-10"), new Date("2026-08-10")],
+        time: [],
+        title: "Batas Akhir Registrasi Online",
+        description:
+          "Batas akhir pendaftaran peserta Metro Independence Run 2026 secara online.",
+      },
+      {
+        date: [new Date(2026, 7, 17)],
         id: "check-in",
-        time: "05:00 WIB",
+        time: ["05:00 WIB"],
         title: "Check-in",
         description: "Registrasi ulang peserta.",
       },
       {
+        date: [new Date(2026, 7, 17)],
         id: "start",
-        time: "06:00 WIB",
+        time: ["06:00 WIB"],
         title: "Race Start",
         description: "Pelepasan peserta.",
       },
       {
+        date: [new Date(2026, 7, 17)],
         id: "finish",
-        time: "08:00 WIB",
+        time: ["08:00 WIB"],
         title: "Finish & Awarding",
         description: "Penutupan dan penyerahan penghargaan.",
       },
-    ]),
+    ],
     participants: [],
   },
 
@@ -888,32 +965,44 @@ export const eventSportDetailData: EventSportDetail[] = [
       distances: [5],
       elevation: "Relatif datar",
     },
-    timeline: createTimeline("21 Juni 2026", [
+    timeline: [
       {
+        id: "online-registration",
+        date: [new Date("2026-04-14"), new Date("2026-06-14")],
+        time: [],
+        title: "Batas Akhir Registrasi Online",
+        description:
+          "Batas akhir pendaftaran peserta Metro Color Run 2026 secara online.",
+      },
+      {
+        date: [new Date(2026, 5, 21)],
         id: "check-in",
-        time: "05:00 WIB",
+        time: ["05:00 WIB"],
         title: "Check-in",
         description: "Registrasi ulang peserta.",
       },
       {
+        date: [new Date(2026, 5, 21)],
         id: "warm-up",
-        time: "05:45 WIB",
+        time: ["05:45 WIB"],
         title: "Warm Up",
         description: "Pemanasan dan hiburan.",
       },
       {
+        date: [new Date(2026, 5, 21)],
         id: "start",
-        time: "06:00 WIB",
+        time: ["06:00 WIB"],
         title: "Color Run Start",
         description: "Pelepasan peserta.",
       },
       {
+        date: [new Date(2026, 5, 21)],
         id: "finish",
-        time: "08:00 WIB",
+        time: ["08:00 WIB"],
         title: "Closing",
         description: "Penutupan kegiatan.",
       },
-    ]),
+    ],
     participants: [],
   },
 
@@ -953,32 +1042,44 @@ export const eventSportDetailData: EventSportDetail[] = [
       distances: [10],
       elevation: "Medan berbukit",
     },
-    timeline: createTimeline("12 Juli 2026", [
+    timeline: [
       {
+        id: "online-registration",
+        date: [new Date("2026-05-05"), new Date("2026-07-05")],
+        time: [],
+        title: "Batas Akhir Registrasi Online",
+        description:
+          "Batas akhir pendaftaran peserta Lampung Trail Run 2026 secara online.",
+      },
+      {
+        date: [new Date(2026, 6, 12)],
         id: "check-in",
-        time: "05:00 WIB",
+        time: ["05:00 WIB"],
         title: "Check-in",
         description: "Registrasi ulang peserta.",
       },
       {
+        date: [new Date(2026, 6, 12)],
         id: "technical",
-        time: "05:30 WIB",
+        time: ["05:30 WIB"],
         title: "Technical Briefing",
         description: "Pengarahan keselamatan dan teknis rute.",
       },
       {
+        date: [new Date(2026, 6, 12)],
         id: "start",
-        time: "06:00 WIB",
+        time: ["06:00 WIB"],
         title: "Trail Run Start",
         description: "Pelepasan peserta.",
       },
       {
+        date: [new Date(2026, 6, 12)],
         id: "finish",
-        time: "11:00 WIB",
+        time: ["11:00 WIB"],
         title: "Finish",
         description: "Penyelesaian kegiatan.",
       },
-    ]),
+    ],
     participants: [],
   },
 
@@ -1031,32 +1132,44 @@ export const eventSportDetailData: EventSportDetail[] = [
       distances: [25, 50],
       elevation: "Relatif datar",
     },
-    timeline: createTimeline("21 Maret 2027", [
+    timeline: [
       {
+        id: "online-registration",
+        date: [new Date("2027-01-14"), new Date("2027-03-14")],
+        time: [],
+        title: "Batas Akhir Registrasi Online",
+        description:
+          "Batas akhir pendaftaran peserta Lampung Cycling Day 2027 secara online.",
+      },
+      {
+        date: [new Date(2027, 2, 21)],
         id: "check-in",
-        time: "05:00 WIB",
+        time: ["05:00 WIB"],
         title: "Check-in",
         description: "Registrasi peserta dan pemeriksaan sepeda.",
       },
       {
+        date: [new Date(2027, 2, 21)],
         id: "briefing",
-        time: "05:45 WIB",
+        time: ["05:45 WIB"],
         title: "Technical Briefing",
         description: "Pengarahan keselamatan bersepeda.",
       },
       {
+        date: [new Date(2027, 2, 21)],
         id: "start",
-        time: "06:00 WIB",
+        time: ["06:00 WIB"],
         title: "Cycling Start",
         description: "Pelepasan peserta.",
       },
       {
+        date: [new Date(2027, 2, 21)],
         id: "finish",
-        time: "09:00 WIB",
+        time: ["09:00 WIB"],
         title: "Finish",
         description: "Peserta kembali ke garis akhir.",
       },
-    ]),
+    ],
     participants: createParticipants([
       {
         id: "p-009",
@@ -1120,32 +1233,44 @@ export const eventSportDetailData: EventSportDetail[] = [
       distances: [50, 100],
       elevation: "Bervariasi",
     },
-    timeline: createTimeline("18 April 2027", [
+    timeline: [
       {
+        id: "online-registration",
+        date: [new Date("2027-02-11"), new Date("2027-04-11")],
+        time: [],
+        title: "Batas Akhir Registrasi Online",
+        description:
+          "Batas akhir pendaftaran peserta Metro Gran Fondo 2027 secara online.",
+      },
+      {
+        date: [new Date(2027, 3, 18)],
         id: "check-in",
-        time: "05:00 WIB",
+        time: ["05:00 WIB"],
         title: "Check-in",
         description: "Registrasi dan pemeriksaan peserta.",
       },
       {
+        date: [new Date(2027, 3, 18)],
         id: "briefing",
-        time: "05:45 WIB",
+        time: ["05:45 WIB"],
         title: "Technical Briefing",
         description: "Pengarahan teknis dan keselamatan.",
       },
       {
+        date: [new Date(2027, 3, 18)],
         id: "start",
-        time: "06:00 WIB",
+        time: ["06:00 WIB"],
         title: "Gran Fondo Start",
         description: "Pelepasan peserta.",
       },
       {
+        date: [new Date(2027, 3, 18)],
         id: "finish",
-        time: "12:00 WIB",
+        time: ["12:00 WIB"],
         title: "Finish",
         description: "Penyelesaian kegiatan.",
       },
-    ]),
+    ],
     participants: createParticipants([
       {
         id: "p-011",
@@ -1209,32 +1334,44 @@ export const eventSportDetailData: EventSportDetail[] = [
       distances: [20, 40],
       elevation: "Relatif datar",
     },
-    timeline: createTimeline("9 Agustus 2026", [
+    timeline: [
       {
+        id: "online-registration",
+        date: [new Date("2026-06-02"), new Date("2026-08-02")],
+        time: [],
+        title: "Batas Akhir Registrasi Online",
+        description:
+          "Batas akhir pendaftaran peserta Lampung Bike Festival 2026 secara online.",
+      },
+      {
+        date: [new Date(2026, 7, 9)],
         id: "check-in",
-        time: "05:00 WIB",
+        time: ["05:00 WIB"],
         title: "Check-in",
         description: "Registrasi peserta.",
       },
       {
+        date: [new Date(2026, 7, 9)],
         id: "briefing",
-        time: "05:45 WIB",
+        time: ["05:45 WIB"],
         title: "Briefing",
         description: "Pengarahan peserta.",
       },
       {
+        date: [new Date(2026, 7, 9)],
         id: "start",
-        time: "06:00 WIB",
+        time: ["06:00 WIB"],
         title: "Festival Ride Start",
         description: "Pelepasan peserta.",
       },
       {
+        date: [new Date(2026, 7, 9)],
         id: "finish",
-        time: "09:00 WIB",
+        time: ["09:00 WIB"],
         title: "Finish",
         description: "Penutupan kegiatan.",
       },
-    ]),
+    ],
     participants: [],
   },
 
@@ -1270,32 +1407,44 @@ export const eventSportDetailData: EventSportDetail[] = [
     ]),
     raceKits: createTeamKits(),
     facilities: createTeamFacilities(),
-    timeline: createTimeline("7 Februari 2027", [
+    timeline: [
       {
+        id: "online-registration",
+        date: [new Date("2026-11-30"), new Date("2027-01-31")],
+        time: [],
+        title: "Batas Akhir Registrasi Online",
+        description:
+          "Batas akhir pendaftaran peserta Metro Futsal Cup 2027 secara online.",
+      },
+      {
+        date: [new Date(2027, 1, 7)],
         id: "check-in",
-        time: "07:00 WIB",
+        time: ["07:00 WIB"],
         title: "Team Registration",
         description: "Registrasi ulang dan verifikasi tim.",
       },
       {
+        date: [new Date(2027, 1, 7)],
         id: "technical",
-        time: "08:00 WIB",
+        time: ["08:00 WIB"],
         title: "Technical Meeting",
         description: "Pengarahan peraturan pertandingan.",
       },
       {
+        date: [new Date(2027, 1, 7)],
         id: "match",
-        time: "09:00 WIB",
+        time: ["09:00 WIB"],
         title: "Competition Start",
         description: "Pertandingan dimulai.",
       },
       {
+        date: [new Date(2027, 1, 7)],
         id: "final",
-        time: "17:00 WIB",
+        time: ["17:00 WIB"],
         title: "Final & Awarding",
         description: "Pertandingan final dan penyerahan penghargaan.",
       },
-    ]),
+    ],
     participants: [],
   },
 
@@ -1337,32 +1486,36 @@ export const eventSportDetailData: EventSportDetail[] = [
     ]),
     raceKits: createTeamKits(),
     facilities: createTeamFacilities(),
-    timeline: createTimeline("25 April 2027", [
+    timeline: [
       {
+        date: [new Date("2027-02-18"), new Date("2027-04-18")],
         id: "registration",
-        time: "07:00 WIB",
+        time: ["07:00 WIB"],
         title: "Team Registration",
         description: "Verifikasi tim peserta.",
       },
       {
+        date: [new Date(2027, 3, 25)],
         id: "opening",
-        time: "08:00 WIB",
+        time: ["08:00 WIB"],
         title: "Opening Ceremony",
         description: "Pembukaan kompetisi.",
       },
       {
+        date: [new Date(2027, 3, 25)],
         id: "match",
-        time: "09:00 WIB",
+        time: ["09:00 WIB"],
         title: "Competition Start",
         description: "Pertandingan dimulai.",
       },
       {
+        date: [new Date(2027, 3, 25)],
         id: "final",
-        time: "16:00 WIB",
+        time: ["16:00 WIB"],
         title: "Final & Awarding",
         description: "Pertandingan final dan penghargaan.",
       },
-    ]),
+    ],
     participants: createParticipants([
       {
         id: "p-013",
@@ -1409,32 +1562,36 @@ export const eventSportDetailData: EventSportDetail[] = [
     ]),
     raceKits: createTeamKits(),
     facilities: createTeamFacilities(),
-    timeline: createTimeline("15 November 2026", [
+    timeline: [
       {
+        date: [new Date("2026-09-08"), new Date("2026-11-08")],
         id: "registration",
-        time: "07:00 WIB",
+        time: ["07:00 WIB"],
         title: "Team Registration",
         description: "Registrasi ulang tim.",
       },
       {
+        date: [new Date(2026, 10, 15)],
         id: "opening",
-        time: "08:00 WIB",
+        time: ["08:00 WIB"],
         title: "Opening Ceremony",
         description: "Pembukaan turnamen.",
       },
       {
+        date: [new Date(2026, 10, 15)],
         id: "match",
-        time: "09:00 WIB",
+        time: ["09:00 WIB"],
         title: "Competition Start",
         description: "Pertandingan dimulai.",
       },
       {
+        date: [new Date(2026, 10, 15)],
         id: "final",
-        time: "17:00 WIB",
+        time: ["17:00 WIB"],
         title: "Final & Awarding",
         description: "Final dan penyerahan penghargaan.",
       },
-    ]),
+    ],
     participants: [],
   },
 
@@ -1500,32 +1657,36 @@ export const eventSportDetailData: EventSportDetail[] = [
     ]),
     raceKits: createBadmintonKits(),
     facilities: createBadmintonFacilities(),
-    timeline: createTimeline("28 Februari 2027", [
+    timeline: [
       {
+        date: [new Date("2026-12-21"), new Date("2027-02-21")],
         id: "registration",
-        time: "07:00 WIB",
+        time: ["07:00 WIB"],
         title: "Player Registration",
         description: "Verifikasi identitas pemain.",
       },
       {
+        date: [new Date(2027, 1, 28)],
         id: "technical",
-        time: "08:00 WIB",
+        time: ["08:00 WIB"],
         title: "Technical Meeting",
         description: "Pengarahan peraturan pertandingan.",
       },
       {
+        date: [new Date(2027, 1, 28)],
         id: "match",
-        time: "09:00 WIB",
+        time: ["09:00 WIB"],
         title: "Match Start",
         description: "Pertandingan dimulai.",
       },
       {
+        date: [new Date(2027, 1, 28)],
         id: "final",
-        time: "16:00 WIB",
+        time: ["16:00 WIB"],
         title: "Final & Awarding",
         description: "Pertandingan final dan penghargaan.",
       },
-    ]),
+    ],
     participants: createParticipants([
       {
         id: "p-015",
@@ -1602,32 +1763,36 @@ export const eventSportDetailData: EventSportDetail[] = [
     ]),
     raceKits: createBadmintonKits(),
     facilities: createBadmintonFacilities(),
-    timeline: createTimeline("16 Mei 2027", [
+    timeline: [
       {
+        date: [new Date("2027-03-09"), new Date("2027-05-09")],
         id: "registration",
-        time: "07:00 WIB",
+        time: ["07:00 WIB"],
         title: "Player Registration",
         description: "Registrasi dan verifikasi pemain.",
       },
       {
+        date: [new Date(2027, 4, 16)],
         id: "technical",
-        time: "08:00 WIB",
+        time: ["08:00 WIB"],
         title: "Technical Meeting",
         description: "Pengarahan teknis pertandingan.",
       },
       {
+        date: [new Date(2027, 4, 16)],
         id: "match",
-        time: "09:00 WIB",
+        time: ["09:00 WIB"],
         title: "Match Start",
         description: "Pertandingan dimulai.",
       },
       {
+        date: [new Date(2027, 4, 16)],
         id: "final",
-        time: "16:00 WIB",
+        time: ["16:00 WIB"],
         title: "Final & Awarding",
         description: "Final dan penyerahan penghargaan.",
       },
-    ]),
+    ],
     participants: createParticipants([
       {
         id: "p-017",
@@ -1704,32 +1869,36 @@ export const eventSportDetailData: EventSportDetail[] = [
     ]),
     raceKits: createBadmintonKits(),
     facilities: createBadmintonFacilities(),
-    timeline: createTimeline("20 September 2026", [
+    timeline: [
       {
+        date: [new Date("2026-07-13"), new Date("2026-09-13")],
         id: "registration",
-        time: "07:00 WIB",
+        time: ["07:00 WIB"],
         title: "Player Registration",
         description: "Verifikasi peserta.",
       },
       {
+        date: [new Date(2026, 8, 20)],
         id: "technical",
-        time: "08:00 WIB",
+        time: ["08:00 WIB"],
         title: "Technical Meeting",
         description: "Pengarahan pertandingan.",
       },
       {
+        date: [new Date(2026, 8, 20)],
         id: "match",
-        time: "09:00 WIB",
+        time: ["09:00 WIB"],
         title: "Match Start",
         description: "Pertandingan dimulai.",
       },
       {
+        date: [new Date(2026, 8, 20)],
         id: "final",
-        time: "16:00 WIB",
+        time: ["16:00 WIB"],
         title: "Final & Awarding",
         description: "Penutupan turnamen.",
       },
-    ]),
+    ],
     participants: [],
   },
 
@@ -1775,32 +1944,36 @@ export const eventSportDetailData: EventSportDetail[] = [
     ]),
     raceKits: createVolleyballKits(),
     facilities: createTeamFacilities(),
-    timeline: createTimeline("14 Maret 2027", [
+    timeline: [
       {
+        date: [new Date("2027-01-07"), new Date("2027-03-07")],
         id: "registration",
-        time: "07:00 WIB",
+        time: ["07:00 WIB"],
         title: "Team Registration",
         description: "Registrasi dan verifikasi tim.",
       },
       {
+        date: [new Date(2027, 2, 14)],
         id: "opening",
-        time: "08:00 WIB",
+        time: ["08:00 WIB"],
         title: "Opening Ceremony",
         description: "Pembukaan kompetisi.",
       },
       {
+        date: [new Date(2027, 2, 14)],
         id: "match",
-        time: "09:00 WIB",
+        time: ["09:00 WIB"],
         title: "Competition Start",
         description: "Pertandingan dimulai.",
       },
       {
+        date: [new Date(2027, 2, 14)],
         id: "final",
-        time: "16:00 WIB",
+        time: ["16:00 WIB"],
         title: "Final & Awarding",
         description: "Pertandingan final dan penghargaan.",
       },
-    ]),
+    ],
     participants: createParticipants([
       {
         id: "p-019",
@@ -1857,32 +2030,36 @@ export const eventSportDetailData: EventSportDetail[] = [
     ]),
     raceKits: createVolleyballKits(),
     facilities: createTeamFacilities(),
-    timeline: createTimeline("30 Mei 2027", [
+    timeline: [
       {
+        date: [new Date("2027-03-23"), new Date("2027-05-23")],
         id: "registration",
-        time: "07:00 WIB",
+        time: ["07:00 WIB"],
         title: "Team Registration",
         description: "Registrasi ulang dan verifikasi tim.",
       },
       {
+        date: [new Date(2027, 4, 30)],
         id: "opening",
-        time: "08:00 WIB",
+        time: ["08:00 WIB"],
         title: "Opening Ceremony",
         description: "Pembukaan liga.",
       },
       {
+        date: [new Date(2027, 4, 30)],
         id: "match",
-        time: "09:00 WIB",
+        time: ["09:00 WIB"],
         title: "League Start",
         description: "Pertandingan liga dimulai.",
       },
       {
+        date: [new Date(2027, 4, 30)],
         id: "final",
-        time: "16:00 WIB",
+        time: ["16:00 WIB"],
         title: "Match & Awarding",
         description: "Pertandingan dan penyerahan penghargaan.",
       },
-    ]),
+    ],
     participants: createParticipants([
       {
         id: "p-021",
@@ -1939,32 +2116,36 @@ export const eventSportDetailData: EventSportDetail[] = [
     ]),
     raceKits: createVolleyballKits(),
     facilities: createTeamFacilities(),
-    timeline: createTimeline("4 Oktober 2026", [
+    timeline: [
       {
+        date: [new Date("2026-07-27"), new Date("2026-09-27")],
         id: "registration",
-        time: "07:00 WIB",
+        time: ["07:00 WIB"],
         title: "Team Registration",
         description: "Registrasi peserta.",
       },
       {
+        date: [new Date(2026, 9, 4)],
         id: "opening",
-        time: "08:00 WIB",
+        time: ["08:00 WIB"],
         title: "Opening Ceremony",
         description: "Pembukaan kompetisi.",
       },
       {
+        date: [new Date(2026, 9, 4)],
         id: "match",
-        time: "09:00 WIB",
+        time: ["09:00 WIB"],
         title: "Competition Start",
         description: "Pertandingan dimulai.",
       },
       {
+        date: [new Date(2026, 9, 4)],
         id: "final",
-        time: "16:00 WIB",
+        time: ["16:00 WIB"],
         title: "Final & Awarding",
         description: "Penutupan dan penyerahan penghargaan.",
       },
-    ]),
+    ],
     participants: [],
   },
 ];
