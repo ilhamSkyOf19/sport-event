@@ -37,6 +37,21 @@ import trofiVolleyballMetro2027 from "../assets/images/trofi/Trofi Metro Volleyb
 
 // route
 import routeMetroNightRun10k from "../assets/images/route/route metro night run 10k.webp";
+import routeMetroMerdeka5KFunRun5K from "../assets/images/route/route Metro Merdeka 5K Fun Run 5K.webp";
+import routeMetroCityRun20275K from "../assets/images/route/route Metro City Run 2027 5K.webp";
+import routeMetroCityRun20277_5K from "../assets/images/route/route Metro City Run 2027 7.5K.webp";
+import routeMetroSunriseRun20275K from "../assets/images/route/route Metro Sunrise Run 2027 5K.webp";
+import routeLampungCharityRun20277_5K from "../assets/images/route/route Lampung Charity Run 2027 7.5K.webp";
+import routeMetroIndependenceRun20265K from "../assets/images/route/route Metro Independence Run 2026 5K.webp";
+import routeMetroIndependenceRun20267_5K from "../assets/images/route/route Metro Independence Run 2026 7.5K.webp";
+import routeMetroColorRun20265K from "../assets/images/route/route Metro Color Run 2026 5K.webp";
+import routeLampungTrailRun202610K from "../assets/images/route/route Lampung Trail Run 2026 10K.webp";
+import routeLampungCyclingDay202725K from "../assets/images/route/route Lampung Cycling Day 2027 25K.webp";
+import routeLampungCyclingDay202750K from "../assets/images/route/route Lampung Cycling Day 2027 50K.webp";
+import routeMetroGranFondo202750K from "../assets/images/route/route Metro Gran Fondo 2027 50K.webp";
+import routeMetroGranFondo2027100K from "../assets/images/route/route Metro Gran Fondo 2027 100K.webp";
+import routeLampungBikeFestival202620K from "../assets/images/route/route Lampung Bike Festival 2026 20K.webp";
+import routeLampungBikeFestival202640K from "../assets/images/route/route Lampung Bike Festival 2026 40K.webp";
 
 // ==========================================
 // HELPER
@@ -411,6 +426,7 @@ export const eventSportDetailData: EventSportDetail[] = [
         "Rute mengelilingi kawasan pusat Kota Metro dengan jalur yang telah ditentukan panitia.",
       distances: [5],
       elevation: "Relatif datar",
+      image: [routeMetroMerdeka5KFunRun5K],
     },
     timeline: [
       {
@@ -513,6 +529,7 @@ export const eventSportDetailData: EventSportDetail[] = [
       description: "Rute lari melewati sejumlah jalan utama di Kota Metro.",
       distances: [5, 7.5],
       elevation: "Relatif datar",
+      image: [routeMetroCityRun20275K, routeMetroCityRun20277_5K],
     },
     timeline: [
       {
@@ -703,6 +720,7 @@ export const eventSportDetailData: EventSportDetail[] = [
       description: "Rute lari pagi melalui kawasan pusat Kota Metro.",
       distances: [5, 10],
       elevation: "Relatif datar",
+      image: [routeMetroSunriseRun20275K],
     },
     timeline: [
       {
@@ -794,6 +812,7 @@ export const eventSportDetailData: EventSportDetail[] = [
       description: "Rute lari melewati area perkotaan Kota Metro.",
       distances: [7.5],
       elevation: "Relatif datar",
+      image: [routeLampungCharityRun20277_5K],
     },
     timeline: [
       {
@@ -895,6 +914,10 @@ export const eventSportDetailData: EventSportDetail[] = [
       description: "Rute lari perayaan kemerdekaan di pusat Kota Metro.",
       distances: [5, 7.5],
       elevation: "Relatif datar",
+      image: [
+        routeMetroIndependenceRun20265K,
+        routeMetroIndependenceRun20267_5K,
+      ],
     },
     timeline: [
       {
@@ -964,6 +987,7 @@ export const eventSportDetailData: EventSportDetail[] = [
       description: "Rute lari rekreatif di kawasan Kota Metro.",
       distances: [5],
       elevation: "Relatif datar",
+      image: [routeMetroColorRun20265K],
     },
     timeline: [
       {
@@ -1041,6 +1065,7 @@ export const eventSportDetailData: EventSportDetail[] = [
         "Rute lintas alam melalui jalur perbukitan dan kawasan alam.",
       distances: [10],
       elevation: "Medan berbukit",
+      image: [routeLampungTrailRun202610K],
     },
     timeline: [
       {
@@ -1131,6 +1156,7 @@ export const eventSportDetailData: EventSportDetail[] = [
       description: "Rute bersepeda melewati kawasan Kota Metro dan sekitarnya.",
       distances: [25, 50],
       elevation: "Relatif datar",
+      image: [routeLampungCyclingDay202725K, routeLampungCyclingDay202750K],
     },
     timeline: [
       {
@@ -1232,6 +1258,7 @@ export const eventSportDetailData: EventSportDetail[] = [
       description: "Rute bersepeda jarak menengah dan jauh di wilayah Lampung.",
       distances: [50, 100],
       elevation: "Bervariasi",
+      image: [routeMetroGranFondo202750K, routeMetroGranFondo2027100K],
     },
     timeline: [
       {
@@ -1333,6 +1360,7 @@ export const eventSportDetailData: EventSportDetail[] = [
       description: "Rute festival sepeda di sekitar Kota Metro.",
       distances: [20, 40],
       elevation: "Relatif datar",
+      image: [routeLampungBikeFestival202620K, routeLampungBikeFestival202640K],
     },
     timeline: [
       {

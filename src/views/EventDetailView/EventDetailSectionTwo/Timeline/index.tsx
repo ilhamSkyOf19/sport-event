@@ -1,8 +1,8 @@
 import { type FC } from "react";
-import Label from "../../Label";
 import { formatTimelineDate } from "../../../../utils/format";
 import type { EventTimeline } from "../../../../models/eventSportDetail.model";
 import { Dot } from "lucide-react";
+import Label from "../../../../components/ui/texts/LabelTitleSection";
 
 type Props = {
   timeline: EventTimeline[];

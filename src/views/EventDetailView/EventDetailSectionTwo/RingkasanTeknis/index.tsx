@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import { cn } from "../../../../utils/cn";
 import { formatNumber } from "../../../../utils/format";
-import Label from "../../Label";
+import Label from "../../../../components/ui/texts/LabelTitleSection";
 
 type Props = {
   organizer: string;

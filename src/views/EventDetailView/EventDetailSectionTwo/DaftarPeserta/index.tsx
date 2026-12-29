@@ -1,6 +1,6 @@
 import type { FC } from "react";
 import type { EventParticipant } from "../../../../models/eventSportDetail.model";
-import Label from "../../Label";
+import Label from "../../../../components/ui/texts/LabelTitleSection";
 import { formatNumber } from "../../../../utils/format";
 import SearchInput from "../../../../components/input/SearchInput";
 import useDaftarPeserta from "./useDaftarPeserta";
@@ -88,7 +88,7 @@ const DaftarPeserta: FC<Props> = ({
           </thead>
 
           <tbody>
-            {paginatedParticipants.length > 1 ? (
+            {paginatedParticipants.length > 0 ? (
               paginatedParticipants.map((item, index) => {
                 const category = categories.find(
                   (c) => c.value === item.categoryId,

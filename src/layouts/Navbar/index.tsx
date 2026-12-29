@@ -16,7 +16,10 @@ const Navbar = () => {
       </div>
 
       {/* bars */}
-      <div className="flex flex-1 flex-row items-center justify-end md:hidden">
+      <div className="gap-space-sm flex flex-1 flex-row items-center justify-end md:hidden">
+        <p className="px-space-sm font-instrument-sans flex h-9 items-center justify-center rounded-sm border border-amber-600 bg-amber-100 text-sm font-semibold text-amber-600">
+          Simulasi
+        </p>
         <button
           type="button"
           className="p-space-sm border-outline flex items-center justify-center rounded-sm border transition-transform duration-200 ease-in-out hover:scale-90 active:scale-90"
@@ -48,10 +51,14 @@ const Navbar = () => {
       <ComponentMenu isShowNavbar={isShowMenu} />
 
       {/* button for >= tab */}
-      <div className="col-span-1 hidden items-center justify-end md:flex">
+      <div className="gap-space-sm col-span-1 hidden items-center justify-end md:flex">
+        <p className="px-space-sm font-instrument-sans flex h-9 items-center justify-center rounded-sm border border-amber-600 bg-amber-100 text-sm font-semibold text-amber-600">
+          Simulasi
+        </p>
+
         <button
           type="button"
-          className="bg-primary px-space-sm h-9 rounded-sm transition-transform duration-200 ease-in-out active:scale-95"
+          className="bg-primary px-space-sm flex h-9 items-center justify-center rounded-sm transition-transform duration-200 ease-in-out active:scale-95"
         >
           <span className="text-surface text-xs font-bold uppercase">
             daftar event

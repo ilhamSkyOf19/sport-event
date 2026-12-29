@@ -5,19 +5,18 @@ import LabelDot from "../../../components/ui/texts/LabelDot";
 import LabelIcon from "../../../components/ui/texts/LabelIcon";
 import { formatCurrency } from "../../../utils/format";
 import ButtonPrimary from "../../../components/ui/buttons/ButtonPrimary";
+import LabelTitleSection from "../../../components/ui/texts/LabelTitleSection";
 
 const HomeSectionTwo = () => {
   return (
     <section className="bg-surface px-space-sm w-full py-12">
       <div className="section-max gap-space-md flex flex-col items-start justify-start">
         <div className="gap-space-sm flex w-full flex-col items-start justify-start md:flex-row md:items-end md:justify-between">
-          <div className="gap-space-xs flex flex-col items-start justify-start">
-            <span className="text-primary text-xs font-bold tracking-wider uppercase">
-              event unggulan
-            </span>
-            <h1 className="font-instrument-sans text-3xl font-extrabold uppercase">
-              running event highlight
-            </h1>
+          <div className="flex flex-col items-start justify-start">
+            <LabelTitleSection
+              label="event unggulan"
+              title="running event highlight"
+            />
           </div>
           <div className="gap-space-xs flex flex-row items-center justify-start">
             <span className="text-gray-text font-source-code-pro text-sm font-semibold">

@@ -4,9 +4,9 @@ type Props = {
   label: string;
   title: string;
 };
-const Label: FC<Props> = ({ label, title }) => {
+const LabelTitleSection: FC<Props> = ({ label, title }) => {
   return (
-    <div className="flex w-full flex-col items-start justify-start">
+    <div className="gap-space-xs flex w-full flex-col items-start justify-start">
       <span className="text-primary text-xs font-bold tracking-wider uppercase">
         {label}
       </span>
@@ -17,4 +17,4 @@ const Label: FC<Props> = ({ label, title }) => {
   );
 };
 
-export default Label;
+export default LabelTitleSection;

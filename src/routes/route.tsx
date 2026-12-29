@@ -3,6 +3,7 @@ import LayoutPage from "../layouts/LayoutPage";
 import HomePage from "../pages/HomePage";
 import EventPage from "../pages/EventPage";
 import EventDetailPage from "../pages/EventDetailPage";
+import TentangKamiPage from "../pages/TentangKamiPage";
 
 const route = createBrowserRouter([
   {
@@ -29,6 +30,10 @@ const route = createBrowserRouter([
             element: <EventDetailPage />,
           },
         ],
+      },
+      {
+        path: "/tentang-kami",
+        element: <TentangKamiPage />,
       },
     ],
   },

@@ -43,7 +43,9 @@ const ComponentMenu: FC<Props> = ({ isShowNavbar }) => {
               <span
                 className={cn(
                   "text-sm font-bold",
-                  currentPathname === item.link && "text-primary",
+                  (item.link === "/"
+                    ? currentPathname === "/"
+                    : currentPathname.startsWith(item.link)) && "text-primary",
                 )}
               >
                 {item.label}
@@ -66,7 +68,10 @@ const ComponentMenu: FC<Props> = ({ isShowNavbar }) => {
       {/* FOR >= TAB */}
       <div className="md:gap-space-sm lg:gap-space-md col-span-1 hidden h-full flex-row items-center justify-center md:flex">
         {navigation.map((item, index) => {
-          const isCurrentPathname: boolean = currentPathname == item.link;
+          const isCurrentPathname: boolean =
+            item.link === "/"
+              ? currentPathname === "/"
+              : currentPathname.startsWith(item.link);
           return (
             <Link
               key={index}

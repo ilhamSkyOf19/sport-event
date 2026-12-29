@@ -17,6 +17,7 @@ type Props = {
   hoverBlack?: boolean;
   customOutlineColor?: string;
   callBack?: () => void;
+  disabled?: boolean;
 };
 const ButtonPrimary: FC<Props> = ({
   type = "button",
@@ -33,13 +34,15 @@ const ButtonPrimary: FC<Props> = ({
   hoverBlack,
   customOutlineColor = "border-surface",
   callBack,
+  disabled,
 }) => {
   return (
     <button
+      disabled={disabled}
       type={type}
       onClick={() => callBack?.()}
       className={cn(
-        "gap-space-xs flex shrink-0 flex-row items-center justify-center rounded-sm border border-transparent",
+        "gap-space-xs flex shrink-0 flex-row items-center justify-center rounded-sm border border-transparent disabled:cursor-not-allowed disabled:opacity-50",
         hoverBlack
           ? "hover:bg-dark-surface hover:text-surface active:bg-dark-surface active:text-surface"
           : "hover:bg-surface hover:text-dark-surface active:bg-surface active:text-dark-surface",

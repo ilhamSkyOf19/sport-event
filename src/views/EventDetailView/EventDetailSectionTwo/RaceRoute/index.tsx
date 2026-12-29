@@ -1,10 +1,9 @@
 import type { FC } from "react";
 import type { EventRoute } from "../../../../models/eventSportDetail.model";
-import Label from "../../Label";
 import useSlider from "../../../../hooks/useSlider";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { formatArrayWithSlash } from "../../../../utils/format";
-
+import Label from "../../../../components/ui/texts/LabelTitleSection";
 type Props = {
   route: EventRoute;
 };

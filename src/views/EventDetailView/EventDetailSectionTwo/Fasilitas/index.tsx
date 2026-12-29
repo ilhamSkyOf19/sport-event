@@ -3,7 +3,7 @@ import type {
   EventFacility,
   EventRaceKit,
 } from "../../../../models/eventSportDetail.model";
-import Label from "../../Label";
+import Label from "../../../../components/ui/texts/LabelTitleSection";
 import CardJersey from "./CardJersey";
 import CardBenefit from "./CardBenefit";
 import CardMedali from "./CardMedali";

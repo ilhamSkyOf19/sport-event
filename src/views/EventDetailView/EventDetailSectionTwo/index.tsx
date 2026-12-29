@@ -129,6 +129,7 @@ const EventDetailSectionTwo: FC<Props> = ({ eventDetail }) => {
               </div>
 
               <ButtonPrimary
+                disabled={raceChoose.status === 5}
                 classWidth="w-full"
                 label="daftar sekarang"
                 callBack={() => {}}

@@ -1,5 +1,5 @@
 import type { FC } from "react";
-import Label from "../../Label";
+import Label from "../../../../components/ui/texts/LabelTitleSection";
 import { formatCurrency, formatNumber } from "../../../../utils/format";
 import { Check, MoveRight } from "lucide-react";
 import type { EventRaceCategory } from "../../../../models/eventSportDetail.model";
