@@ -1,13 +1,26 @@
 import Label from "../../../components/ui/texts/Label";
 import LabelDot from "../../../components/ui/texts/LabelDot";
 import stadion from "../../../assets/images/stadion.webp";
+import BreadCrumbs from "../../../components/ui/BreadCrumbs";
 
 const TentangKamiSectionOne = () => {
   return (
     <section id="home" className="bg-dark-surface pb-space-lg w-full pt-32">
       <div className="section-max lg:gap-space-lg px-space-sm gap-space-md flex flex-col items-center justify-start lg:flex-row">
         <div className="flex flex-col items-start justify-start lg:flex-1">
-          <div className="gap-space-xs md: flex flex-col items-start justify-start md:flex-row md:items-center">
+          <BreadCrumbs
+            navigation={[
+              {
+                label: "Beranda",
+                link: "/",
+              },
+              {
+                label: "Tentang Kami",
+                link: "/tentang-kami",
+              },
+            ]}
+          />
+          <div className="gap-space-xs mt-space-xs flex flex-col items-start justify-start md:flex-row md:items-center">
             {/* label */}
             <Label label="tentang kami" />
 

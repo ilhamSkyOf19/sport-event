@@ -4,6 +4,7 @@ import ButtonPrimary from "../../../components/ui/buttons/ButtonPrimary";
 import LabelDot from "../../../components/ui/texts/LabelDot";
 import modelOne from "../../../assets/models/model-1.webp";
 import { Fragment } from "react/jsx-runtime";
+import { useNavigate } from "react-router-dom";
 
 // data running teks
 const dataRunningText: string[] = [
@@ -21,6 +22,8 @@ const HomeSectionOne = () => {
     month: "long",
   });
   const tahun = tanggal.getFullYear();
+
+  const navigate = useNavigate();
 
   return (
     <section id="home" className="bg-dark-surface w-full pt-32">
@@ -54,8 +57,16 @@ const HomeSectionOne = () => {
             </p>
 
             <div className="gap-space-xs my-space-md flex flex-col flex-wrap items-start justify-start md:flex-row md:items-center">
-              <ButtonPrimary label="jelajahi event" icon={ArrowRight} />
-              <ButtonPrimary label="tentang kami" outlineStyle />
+              <ButtonPrimary
+                label="jelajahi event"
+                icon={ArrowRight}
+                callBack={() => navigate("/event")}
+              />
+              <ButtonPrimary
+                label="tentang kami"
+                outlineStyle
+                callBack={() => navigate("/tentang-kami")}
+              />
             </div>
 
             <LabelDot

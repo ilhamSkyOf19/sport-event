@@ -48,7 +48,10 @@ const Navbar = () => {
       </div>
 
       {/* menu */}
-      <ComponentMenu isShowNavbar={isShowMenu} />
+      <ComponentMenu
+        isShowNavbar={isShowMenu}
+        handleToogleNavbar={handleToogleNavbar}
+      />
 
       {/* button for >= tab */}
       <div className="gap-space-sm col-span-1 hidden items-center justify-end md:flex">

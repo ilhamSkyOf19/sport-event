@@ -6,8 +6,10 @@ import LabelIcon from "../../../components/ui/texts/LabelIcon";
 import { formatCurrency } from "../../../utils/format";
 import ButtonPrimary from "../../../components/ui/buttons/ButtonPrimary";
 import LabelTitleSection from "../../../components/ui/texts/LabelTitleSection";
+import { useNavigate } from "react-router-dom";
 
 const HomeSectionTwo = () => {
+  const navigate = useNavigate();
   return (
     <section className="bg-surface px-space-sm w-full py-12">
       <div className="section-max gap-space-md flex flex-col items-start justify-start">
@@ -102,6 +104,7 @@ const HomeSectionTwo = () => {
                 hoverBlack
                 label="lihat detail event"
                 icon={ArrowRight}
+                callBack={() => navigate("/event/2")}
               />
             </div>
           </div>

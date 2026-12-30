@@ -50,7 +50,7 @@ const data: {
 
 const TentangKamiSectionThree = () => {
   return (
-    <section className="bg-surface-container border-outline w-full border-t py-18">
+    <section className="bg-surface-container border-outline w-full border-t pt-18">
       <div className="section-max gap-space-md flex flex-col items-start justify-start">
         <div className="px-space-sm gap-space-md flex flex-col items-start justify-start">
           <div className="gap-space-sm flex w-full flex-col items-start justify-start md:flex-row md:items-end md:justify-between">

@@ -20,8 +20,9 @@ const navigation: { link: string; label: string }[] = [
 
 type Props = {
   isShowNavbar: boolean;
+  handleToogleNavbar: () => void;
 };
-const ComponentMenu: FC<Props> = ({ isShowNavbar }) => {
+const ComponentMenu: FC<Props> = ({ isShowNavbar, handleToogleNavbar }) => {
   const { currentPathname } = useMenu();
   return (
     <>
@@ -39,6 +40,7 @@ const ComponentMenu: FC<Props> = ({ isShowNavbar }) => {
               key={index}
               to={item.link}
               className={"py-space-xs border-outline w-full border-b"}
+              onClick={() => handleToogleNavbar()}
             >
               <span
                 className={cn(

@@ -9,11 +9,11 @@ const navigasiFooter: { label: string; link: string }[] = [
   },
   {
     label: "Daftar Event",
-    link: "/daftar-event",
+    link: "/event",
   },
   {
     label: "Metro City Run 2027",
-    link: "/",
+    link: "/event/2",
   },
   {
     label: "Pendaftaran Event",

@@ -1,8 +1,10 @@
 import { ArrowRight } from "lucide-react";
 import ButtonPrimary from "../../../components/ui/buttons/ButtonPrimary";
 import Label from "../../../components/ui/texts/Label";
+import { useNavigate } from "react-router-dom";
 
 const HomeSectionFive = () => {
+  const navigate = useNavigate();
   return (
     <section className="bg-secondary-dark px-space-sm border-outline-dark w-full border-t py-12">
       <div className="section-max gap-space-sm flex flex-col items-center justify-start">
@@ -19,7 +21,11 @@ const HomeSectionFive = () => {
           finisher eksklusif musim 2027.
         </p>
 
-        <ButtonPrimary label="temukan event sekarang" icon={ArrowRight} />
+        <ButtonPrimary
+          label="temukan event sekarang"
+          icon={ArrowRight}
+          callBack={() => navigate("/event")}
+        />
       </div>
     </section>
   );
